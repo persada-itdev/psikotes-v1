@@ -1,0 +1,38 @@
+name: psikotes-web
+
+services:
+  backend:
+    image: ghcr.io/persada-itdev/persada-psikotes-backend:0.1.1
+    restart: unless-stopped
+    environment:
+      DATABASE_HOST: db
+      DATABASE_NAME: ${MARIADB_DATABASE}
+      DATABASE_USER: ${MARIADB_USER}
+      DATABASE_PASSWORD: ${MARIADB_PASSWORD}
+      URL: ${URL}
+      PORT: 3005
+      MAIL_HOST: ${MAIL_HOST}
+      MAIL_PORT: ${MAIL_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASS: ${SMTP_PASS}
+      JWT_SECRET: ${JWT_SECRET}
+    ports:
+      - "${PSIKOTES_BACKEND_PORT:-3005}:3005"
+    networks:
+      - net-psikotes
+
+  frontend:
+    image: ghcr.io/persada-itdev/persada-psikotes-frontend:0.1.1
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:3005
+    ports:
+      - "${PSIKOTES_FRONTEND_PORT:-3000}:3000"
+    networks:
+      - net-psikotes
+    depends_on:
+      - backend
+
+networks:
+  net-psikotes:
+    name: net-psikotes

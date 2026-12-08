@@ -1,0 +1,6955 @@
+/*M!999999\- enable the sandbox mode */
+-- MariaDB dump 10.20-13.0.2-MariaDB, for Linux (x86_64)
+--
+-- Host: localhost    Database: psikotes_mono
+-- ------------------------------------------------------
+-- Server version	13.0.2-MariaDB
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */
+;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */
+;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */
+;
+/*!40101 SET NAMES utf8mb4 */
+;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */
+;
+/*!40103 SET TIME_ZONE='+00:00' */
+;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */
+;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */
+;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */
+;
+/*M!100616 SET @OLD_NOTE_VERBOSITY=@@NOTE_VERBOSITY, NOTE_VERBOSITY=0 */
+;
+
+--
+-- Table structure for table `answerchoices`
+--
+
+DROP TABLE IF EXISTS `answerchoices`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `answerchoices` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `takerId` int(11) NOT NULL,
+    `questionChoiceId` int(11) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_answerChoiceUser` (`takerId`),
+    KEY `FK_ACQC` (`questionChoiceId`),
+    CONSTRAINT `FK_ACQC` FOREIGN KEY (`questionChoiceId`) REFERENCES `questionchoices` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_answerChoiceUser` FOREIGN KEY (`takerId`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `answerchoices`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `answerchoices` WRITE;
+/*!40000 ALTER TABLE `answerchoices` DISABLE KEYS */
+;
+/*!40000 ALTER TABLE `answerchoices` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `answers`
+--
+
+DROP TABLE IF EXISTS `answers`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `answers` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `takerId` int(11) NOT NULL,
+    `answerText` varchar(255) DEFAULT NULL,
+    `questionId` uuid NOT NULL,
+    `created_at` timestamp(6) NOT NULL DEFAULT current_timestamp(6),
+    PRIMARY KEY (`id`),
+    KEY `FK_answerUser` (`takerId`),
+    KEY `FK_answerQuestions` (`questionId`),
+    CONSTRAINT `FK_answerQuestions` FOREIGN KEY (`questionId`) REFERENCES `questions` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_answerUser` FOREIGN KEY (`takerId`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `answers`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `answers` WRITE;
+/*!40000 ALTER TABLE `answers` DISABLE KEYS */
+;
+/*!40000 ALTER TABLE `answers` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `clientpersada`
+--
+
+DROP TABLE IF EXISTS `clientpersada`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `clientpersada` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `clientName` varchar(255) DEFAULT NULL,
+    PRIMARY KEY (`id`)
+) ENGINE = InnoDB AUTO_INCREMENT = 2 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `clientpersada`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `clientpersada` WRITE;
+/*!40000 ALTER TABLE `clientpersada` DISABLE KEYS */
+;
+INSERT INTO `clientpersada` VALUES (1, 'Microsoft');
+/*!40000 ALTER TABLE `clientpersada` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `kostickresults`
+--
+
+DROP TABLE IF EXISTS `kostickresults`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `kostickresults` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `userId` int(11) DEFAULT NULL,
+    `G` int(11) DEFAULT NULL,
+    `L` int(11) DEFAULT NULL,
+    `I` int(11) DEFAULT NULL,
+    `T` int(11) DEFAULT NULL,
+    `V` int(11) DEFAULT NULL,
+    `S` int(11) DEFAULT NULL,
+    `R` int(11) DEFAULT NULL,
+    `D` int(11) DEFAULT NULL,
+    `C` int(11) DEFAULT NULL,
+    `E` int(11) DEFAULT NULL,
+    `N` int(11) DEFAULT NULL,
+    `A` int(11) DEFAULT NULL,
+    `P` int(11) DEFAULT NULL,
+    `X` int(11) DEFAULT NULL,
+    `B` int(11) DEFAULT NULL,
+    `O` int(11) DEFAULT NULL,
+    `Z` int(11) DEFAULT NULL,
+    `K` int(11) DEFAULT NULL,
+    `F` int(11) DEFAULT NULL,
+    `W` int(11) DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_papiKResultUser` (`userId`),
+    CONSTRAINT `FK_papiKResultUser` FOREIGN KEY (`userId`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `kostickresults`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `kostickresults` WRITE;
+/*!40000 ALTER TABLE `kostickresults` DISABLE KEYS */
+;
+/*!40000 ALTER TABLE `kostickresults` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `migrations`
+--
+
+DROP TABLE IF EXISTS `migrations`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `migrations` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `name` varchar(255) NOT NULL,
+    `executed_at` timestamp NULL DEFAULT current_timestamp(),
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `name` (`name`)
+) ENGINE = InnoDB AUTO_INCREMENT = 17 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `migrations`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `migrations` WRITE;
+/*!40000 ALTER TABLE `migrations` DISABLE KEYS */
+;
+INSERT INTO
+    `migrations`
+VALUES (
+        1,
+        '001_create_client_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        2,
+        '002_create_positionrules_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        3,
+        '003_create_users_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        4,
+        '004_create_surveys.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        5,
+        '005_create_sections_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        6,
+        '006_create_questions_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        7,
+        '007_create_questionchoices_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        8,
+        '008_create_answers_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        9,
+        '009_create_answerchoices.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        10,
+        '010_create_results_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        11,
+        '011_create_reviews_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        12,
+        '012_create_kostickresults_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        13,
+        '013_create_positionCond_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        14,
+        '014_create_otpCodes_table.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        15,
+        '015_insert_users.sql',
+        '2026-11-24 02:55:38'
+    ),
+    (
+        16,
+        '016_create_quiz_modul.sql',
+        '2026-11-24 02:55:38'
+    );
+/*!40000 ALTER TABLE `migrations` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `modulInfo`
+--
+
+DROP TABLE IF EXISTS `modulInfo`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `modulInfo` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `title` varchar(255) DEFAULT NULL,
+    `description` text DEFAULT NULL,
+    `tujuanAssessment` longtext DEFAULT NULL,
+    `elemOfMeasurement` longtext DEFAULT NULL,
+    `measuredCapabilities` longtext DEFAULT NULL,
+    `waktuPengerjaan` int(11) DEFAULT NULL,
+    `jumlahSoal` int(11) DEFAULT NULL,
+    `quizId` int(11) DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_modulQuiz` (`quizId`),
+    CONSTRAINT `FK_modulQuiz` FOREIGN KEY (`quizId`) REFERENCES `surveys` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB AUTO_INCREMENT = 3 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `modulInfo`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `modulInfo` WRITE;
+/*!40000 ALTER TABLE `modulInfo` DISABLE KEYS */
+;
+INSERT INTO
+    `modulInfo`
+VALUES (
+        1,
+        'Cognitive Ability Test',
+        '  Tes ini akan terdiri dari 4 bagian. Sebelum setiap bagian dimulai, akan ada petunjuk dan contoh untuk mengerjakannya. Setiap bagian akan memiliki batas waktu yang berbeda-beda. Waktu tidak akan diinformasikan. Untuk itu, bekerjalah secara cepat dan tepat dan pastikan memulai tes setelah memahami petunjuk dan contoh mengerjakannya.',
+        'Cognitive Ability bertujuan untuk mengukur kecerdasan umum dan kemampuan Cognitive',
+        '1. Kemampuan berpikir abstrak 2. Penalaran logis nonverbal 3. Pola, bentuk, dan hubungan visual',
+        NULL,
+        40,
+        50,
+        1
+    ),
+    (
+        2,
+        'Personality test',
+        'Pada test ini akan terdiri dari 90 pasang pernyataan. Pernyataan tersebut berisi tentang sikap dalam situasi kerja.  Tidak ada jawaban yang benar ataupun jawaban yang salah dalam tes ini. Silahkan menjawab setiap pernyataan yang ada secara “SPONTAN” dan “SECEPAT MUNGKIN”. SEMUA PERTANYAAN WAJIB DIJAWAB',
+        'Test ini bertujuan untuk menentukan tipe kepribadian anda.',
+        '1. Kemampuan berpikir abstrak 2. Penalaran logis nonverbal 3. Pola, bentuk, dan hubungan visual',
+        NULL,
+        40,
+        90,
+        2
+    );
+/*!40000 ALTER TABLE `modulInfo` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `otpCodes`
+--
+
+DROP TABLE IF EXISTS `otpCodes`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `otpCodes` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `email` varchar(255) DEFAULT NULL,
+    `otpCode` varchar(6) DEFAULT NULL,
+    `created_at` timestamp NULL DEFAULT current_timestamp(),
+    `expires_at` timestamp NULL DEFAULT NULL,
+    `is_verified` tinyint(1) DEFAULT 0,
+    PRIMARY KEY (`id`),
+    KEY `idx_email` (`email`),
+    KEY `idx_expires` (`expires_at`)
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `otpCodes`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `otpCodes` WRITE;
+/*!40000 ALTER TABLE `otpCodes` DISABLE KEYS */
+;
+/*!40000 ALTER TABLE `otpCodes` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `positionconditions`
+--
+
+DROP TABLE IF EXISTS `positionconditions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `positionconditions` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `positionId` int(11) DEFAULT NULL,
+    `DS1` varchar(255) DEFAULT NULL,
+    `DS2` varchar(255) DEFAULT NULL,
+    `DI1` varchar(255) DEFAULT NULL,
+    `DI2` varchar(255) DEFAULT NULL,
+    `TD1` varchar(255) DEFAULT NULL,
+    `TD2` varchar(255) DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_pcP` (`positionId`),
+    CONSTRAINT `FK_pcP` FOREIGN KEY (`positionId`) REFERENCES `positionrules` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB AUTO_INCREMENT = 3 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `positionconditions`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `positionconditions` WRITE;
+/*!40000 ALTER TABLE `positionconditions` DISABLE KEYS */
+;
+INSERT INTO
+    `positionconditions`
+VALUES (
+        1,
+        1,
+        'kecerdasanUmum >= KUStandard and dayaTangkap >= DTStandard ',
+        'unmetStandards <= 2 ',
+        'kecerdasanUmum < (KUStandard - 2) or dayaTangkap < (DTStandard - 2)',
+        'unmetStandards >= 3 and unmetStandards <= 5 ',
+        'kecerdasanUmum == 1 or dayaTangkap == 1',
+        'unmetStandards > 5'
+    ),
+    (
+        2,
+        2,
+        'G > 2',
+        'L <= 2 ',
+        'I > 1 and T > 1',
+        'V <= 5 ',
+        'K < 3 or dayaTangkap < 3',
+        'unmetStandards > 5'
+    );
+/*!40000 ALTER TABLE `positionconditions` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `positionrules`
+--
+
+DROP TABLE IF EXISTS `positionrules`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `positionrules` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `positionName` varchar(255) DEFAULT NULL,
+    `positionDesc` text DEFAULT NULL,
+    `positionRole` enum('Leader', 'Staff', 'Other') DEFAULT NULL,
+    `KUStandard` int(11) DEFAULT NULL,
+    `DTStandard` int(11) DEFAULT NULL,
+    `GStandard` int(11) DEFAULT NULL,
+    `LStandard` int(11) DEFAULT NULL,
+    `IStandard` int(11) DEFAULT NULL,
+    `TStandard` int(11) DEFAULT NULL,
+    `VStandard` int(11) DEFAULT NULL,
+    `SStandard` int(11) DEFAULT NULL,
+    `RStandard` int(11) DEFAULT NULL,
+    `DStandard` int(11) DEFAULT NULL,
+    `CStandard` int(11) DEFAULT NULL,
+    `EStandard` int(11) DEFAULT NULL,
+    `NStandard` int(11) DEFAULT NULL,
+    `AStandard` int(11) DEFAULT NULL,
+    `PStandard` int(11) DEFAULT NULL,
+    `XStandard` int(11) DEFAULT NULL,
+    `BStandard` int(11) DEFAULT NULL,
+    `OStandard` int(11) DEFAULT NULL,
+    `ZStandard` int(11) DEFAULT NULL,
+    `KStandard` int(11) DEFAULT NULL,
+    `FStandard` int(11) DEFAULT NULL,
+    `WStandard` int(11) DEFAULT NULL,
+    PRIMARY KEY (`id`)
+) ENGINE = InnoDB AUTO_INCREMENT = 3 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `positionrules`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `positionrules` WRITE;
+/*!40000 ALTER TABLE `positionrules` DISABLE KEYS */
+;
+INSERT INTO
+    `positionrules`
+VALUES (
+        1,
+        'Staff',
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+        'Staff',
+        2,
+        3,
+        2,
+        5,
+        1,
+        3,
+        3,
+        2,
+        3,
+        3,
+        4,
+        3,
+        2,
+        3,
+        1,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3
+    ),
+    (
+        2,
+        'Leader',
+        'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+        'Leader',
+        2,
+        3,
+        3,
+        4,
+        1,
+        6,
+        2,
+        4,
+        3,
+        8,
+        8,
+        4,
+        2,
+        3,
+        5,
+        3,
+        1,
+        1,
+        2,
+        3,
+        4,
+        5
+    );
+/*!40000 ALTER TABLE `positionrules` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `questionchoices`
+--
+
+DROP TABLE IF EXISTS `questionchoices`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `questionchoices` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `choiceText` varchar(255) DEFAULT NULL,
+    `questionId` uuid DEFAULT NULL,
+    `status` int(11) DEFAULT NULL,
+    `imagePath` longtext DEFAULT NULL,
+    `created_at` timestamp(6) NOT NULL DEFAULT current_timestamp(6),
+    PRIMARY KEY (`id`),
+    KEY `questionId` (`questionId`),
+    CONSTRAINT `1` FOREIGN KEY (`questionId`) REFERENCES `questions` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB AUTO_INCREMENT = 517 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `questionchoices`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `questionchoices` WRITE;
+/*!40000 ALTER TABLE `questionchoices` DISABLE KEYS */
+;
+INSERT INTO
+    `questionchoices`
+VALUES (
+        1,
+        '',
+        '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/o1.png',
+        '2026-11-24 02:56:07.787038'
+    ),
+    (
+        2,
+        '',
+        '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/o2.png',
+        '2026-11-24 02:56:07.788791'
+    ),
+    (
+        3,
+        '',
+        '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/o3.png',
+        '2026-11-24 02:56:07.790468'
+    ),
+    (
+        4,
+        '',
+        '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/o4.png',
+        '2026-11-24 02:56:07.793061'
+    ),
+    (
+        5,
+        '',
+        '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/o5.png',
+        '2026-11-24 02:56:07.796172'
+    ),
+    (
+        6,
+        '',
+        '2c05f884-566b-4d86-b7e4-92f85c48fc43',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/a1.png',
+        '2026-11-24 02:56:07.799758'
+    ),
+    (
+        7,
+        '',
+        '2c05f884-566b-4d86-b7e4-92f85c48fc43',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/b1.png',
+        '2026-11-24 02:56:07.801457'
+    ),
+    (
+        8,
+        '',
+        '2c05f884-566b-4d86-b7e4-92f85c48fc43',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/c1.png',
+        '2026-11-24 02:56:07.802986'
+    ),
+    (
+        9,
+        '',
+        '2c05f884-566b-4d86-b7e4-92f85c48fc43',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/d1.png',
+        '2026-11-24 02:56:07.804412'
+    ),
+    (
+        10,
+        '',
+        '2c05f884-566b-4d86-b7e4-92f85c48fc43',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/e1.png',
+        '2026-11-24 02:56:07.805778'
+    ),
+    (
+        11,
+        '',
+        'f4451d25-5014-4ebf-8879-5394a2140c45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/a2.png',
+        '2026-11-24 02:56:07.808504'
+    ),
+    (
+        12,
+        '',
+        'f4451d25-5014-4ebf-8879-5394a2140c45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/b2.png',
+        '2026-11-24 02:56:07.809797'
+    ),
+    (
+        13,
+        '',
+        'f4451d25-5014-4ebf-8879-5394a2140c45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/c2.png',
+        '2026-11-24 02:56:07.811164'
+    ),
+    (
+        14,
+        '',
+        'f4451d25-5014-4ebf-8879-5394a2140c45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/d2.png',
+        '2026-11-24 02:56:07.812606'
+    ),
+    (
+        15,
+        '',
+        'f4451d25-5014-4ebf-8879-5394a2140c45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/e2.png',
+        '2026-11-24 02:56:07.813940'
+    ),
+    (
+        16,
+        '',
+        '0b01e497-6692-4d4e-a86f-374715a4c975',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/a1.png',
+        '2026-11-24 02:56:07.818823'
+    ),
+    (
+        17,
+        '',
+        '0b01e497-6692-4d4e-a86f-374715a4c975',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/2/b1.png',
+        '2026-11-24 02:56:07.820050'
+    ),
+    (
+        18,
+        '',
+        '0b01e497-6692-4d4e-a86f-374715a4c975',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/c1.png',
+        '2026-11-24 02:56:07.821328'
+    ),
+    (
+        19,
+        '',
+        '0b01e497-6692-4d4e-a86f-374715a4c975',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/d1.png',
+        '2026-11-24 02:56:07.822672'
+    ),
+    (
+        20,
+        '',
+        '0b01e497-6692-4d4e-a86f-374715a4c975',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/e1.png',
+        '2026-11-24 02:56:07.824016'
+    ),
+    (
+        21,
+        '',
+        '0b01e497-6692-4d4e-a86f-374715a4c975',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/a1.png',
+        '2026-11-24 02:56:07.825304'
+    ),
+    (
+        22,
+        '',
+        '543f788f-7c7a-4a13-8ebf-d358d9316fef',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/a2.png',
+        '2026-11-24 02:56:07.828033'
+    ),
+    (
+        23,
+        '',
+        '543f788f-7c7a-4a13-8ebf-d358d9316fef',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/b2.png',
+        '2026-11-24 02:56:07.830303'
+    ),
+    (
+        24,
+        '',
+        '543f788f-7c7a-4a13-8ebf-d358d9316fef',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/2/c2.png',
+        '2026-11-24 02:56:07.831722'
+    ),
+    (
+        25,
+        '',
+        '543f788f-7c7a-4a13-8ebf-d358d9316fef',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/d2.png',
+        '2026-11-24 02:56:07.832994'
+    ),
+    (
+        26,
+        '',
+        '543f788f-7c7a-4a13-8ebf-d358d9316fef',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/e2.png',
+        '2026-11-24 02:56:07.834283'
+    ),
+    (
+        27,
+        '',
+        '543f788f-7c7a-4a13-8ebf-d358d9316fef',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/f2.png',
+        '2026-11-24 02:56:07.835582'
+    ),
+    (
+        28,
+        '',
+        'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/a3.png',
+        '2026-11-24 02:56:07.838192'
+    ),
+    (
+        29,
+        '',
+        'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/2/b3.png',
+        '2026-11-24 02:56:07.839400'
+    ),
+    (
+        30,
+        '',
+        'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/c3.png',
+        '2026-11-24 02:56:07.840776'
+    ),
+    (
+        31,
+        '',
+        'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/d3.png',
+        '2026-11-24 02:56:07.842090'
+    ),
+    (
+        32,
+        '',
+        'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/e3.png',
+        '2026-11-24 02:56:07.843600'
+    ),
+    (
+        33,
+        '',
+        'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/2/f3.png',
+        '2026-11-24 02:56:07.844966'
+    ),
+    (
+        34,
+        '',
+        '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/a1.png',
+        '2026-11-24 02:56:07.847541'
+    ),
+    (
+        35,
+        '',
+        '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/b1.png',
+        '2026-11-24 02:56:07.848942'
+    ),
+    (
+        36,
+        '',
+        '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/c1.png',
+        '2026-11-24 02:56:07.850219'
+    ),
+    (
+        37,
+        '',
+        '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/d1.png',
+        '2026-11-24 02:56:07.851535'
+    ),
+    (
+        38,
+        '',
+        '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/e1.png',
+        '2026-11-24 02:56:07.852874'
+    ),
+    (
+        39,
+        '',
+        '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/f1.png',
+        '2026-11-24 02:56:07.854265'
+    ),
+    (
+        40,
+        '',
+        '5df5c846-9bfc-49a6-82a2-6a8456208be8',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/a2.png',
+        '2026-11-24 02:56:07.857064'
+    ),
+    (
+        41,
+        '',
+        '5df5c846-9bfc-49a6-82a2-6a8456208be8',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/b2.png',
+        '2026-11-24 02:56:07.858305'
+    ),
+    (
+        42,
+        '',
+        '5df5c846-9bfc-49a6-82a2-6a8456208be8',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/c2.png',
+        '2026-11-24 02:56:07.859547'
+    ),
+    (
+        43,
+        '',
+        '5df5c846-9bfc-49a6-82a2-6a8456208be8',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/d2.png',
+        '2026-11-24 02:56:07.861543'
+    ),
+    (
+        44,
+        '',
+        '5df5c846-9bfc-49a6-82a2-6a8456208be8',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/e2.png',
+        '2026-11-24 02:56:07.863084'
+    ),
+    (
+        45,
+        '',
+        '5df5c846-9bfc-49a6-82a2-6a8456208be8',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/f2.png',
+        '2026-11-24 02:56:07.864421'
+    ),
+    (
+        46,
+        '',
+        '22a72e08-8f5f-4d12-b327-deeb9296a99c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/a3.png',
+        '2026-11-24 02:56:07.867270'
+    ),
+    (
+        47,
+        '',
+        '22a72e08-8f5f-4d12-b327-deeb9296a99c',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/b3.png',
+        '2026-11-24 02:56:07.868669'
+    ),
+    (
+        48,
+        '',
+        '22a72e08-8f5f-4d12-b327-deeb9296a99c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/c3.png',
+        '2026-11-24 02:56:07.870046'
+    ),
+    (
+        49,
+        '',
+        '22a72e08-8f5f-4d12-b327-deeb9296a99c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/d3.png',
+        '2026-11-24 02:56:07.871400'
+    ),
+    (
+        50,
+        '',
+        '22a72e08-8f5f-4d12-b327-deeb9296a99c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/e3.png',
+        '2026-11-24 02:56:07.872672'
+    ),
+    (
+        51,
+        '',
+        '22a72e08-8f5f-4d12-b327-deeb9296a99c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/f3.png',
+        '2026-11-24 02:56:07.874040'
+    ),
+    (
+        52,
+        '',
+        '3b36793a-0569-4ea4-af28-9eac08adcdf1',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/a4.png',
+        '2026-11-24 02:56:07.877835'
+    ),
+    (
+        53,
+        '',
+        '3b36793a-0569-4ea4-af28-9eac08adcdf1',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/b4.png',
+        '2026-11-24 02:56:07.879117'
+    ),
+    (
+        54,
+        '',
+        '3b36793a-0569-4ea4-af28-9eac08adcdf1',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/c4.png',
+        '2026-11-24 02:56:07.880395'
+    ),
+    (
+        55,
+        '',
+        '3b36793a-0569-4ea4-af28-9eac08adcdf1',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/d4.png',
+        '2026-11-24 02:56:07.881790'
+    ),
+    (
+        56,
+        '',
+        '3b36793a-0569-4ea4-af28-9eac08adcdf1',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/e4.png',
+        '2026-11-24 02:56:07.883112'
+    ),
+    (
+        57,
+        '',
+        '3b36793a-0569-4ea4-af28-9eac08adcdf1',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/f4.png',
+        '2026-11-24 02:56:07.884436'
+    ),
+    (
+        58,
+        '',
+        '42717d08-e6fd-42de-9a75-c4ca34c103e4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/a5.png',
+        '2026-11-24 02:56:07.887352'
+    ),
+    (
+        59,
+        '',
+        '42717d08-e6fd-42de-9a75-c4ca34c103e4',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/b5.png',
+        '2026-11-24 02:56:07.888721'
+    ),
+    (
+        60,
+        '',
+        '42717d08-e6fd-42de-9a75-c4ca34c103e4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/c5.png',
+        '2026-11-24 02:56:07.889981'
+    ),
+    (
+        61,
+        '',
+        '42717d08-e6fd-42de-9a75-c4ca34c103e4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/d5.png',
+        '2026-11-24 02:56:07.891357'
+    ),
+    (
+        62,
+        '',
+        '42717d08-e6fd-42de-9a75-c4ca34c103e4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/e5.png',
+        '2026-11-24 02:56:07.892744'
+    ),
+    (
+        63,
+        '',
+        '42717d08-e6fd-42de-9a75-c4ca34c103e4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/f5.png',
+        '2026-11-24 02:56:07.894079'
+    ),
+    (
+        64,
+        '',
+        'b6a705fb-fb14-465f-9711-c804d7bf274d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/a6.png',
+        '2026-11-24 02:56:07.896854'
+    ),
+    (
+        65,
+        '',
+        'b6a705fb-fb14-465f-9711-c804d7bf274d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/b6.png',
+        '2026-11-24 02:56:07.898185'
+    ),
+    (
+        66,
+        '',
+        'b6a705fb-fb14-465f-9711-c804d7bf274d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/c6.png',
+        '2026-11-24 02:56:07.899488'
+    ),
+    (
+        67,
+        '',
+        'b6a705fb-fb14-465f-9711-c804d7bf274d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/d6.png',
+        '2026-11-24 02:56:07.900773'
+    ),
+    (
+        68,
+        '',
+        'b6a705fb-fb14-465f-9711-c804d7bf274d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/e6.png',
+        '2026-11-24 02:56:07.902097'
+    ),
+    (
+        69,
+        '',
+        'b6a705fb-fb14-465f-9711-c804d7bf274d',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/f6.png',
+        '2026-11-24 02:56:07.903417'
+    ),
+    (
+        70,
+        '',
+        '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/a1.png',
+        '2026-11-24 02:56:07.905987'
+    ),
+    (
+        71,
+        '',
+        '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/b1.png',
+        '2026-11-24 02:56:07.907180'
+    ),
+    (
+        72,
+        '',
+        '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/c1.png',
+        '2026-11-24 02:56:07.908478'
+    ),
+    (
+        73,
+        '',
+        '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/d1.png',
+        '2026-11-24 02:56:07.909748'
+    ),
+    (
+        74,
+        '',
+        '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/e1.png',
+        '2026-11-24 02:56:07.910979'
+    ),
+    (
+        75,
+        '',
+        '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/f1.png',
+        '2026-11-24 02:56:07.912298'
+    ),
+    (
+        76,
+        '',
+        '861eb2d4-0a97-414e-bfe8-7832ada378f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/a2.png',
+        '2026-11-24 02:56:07.915052'
+    ),
+    (
+        77,
+        '',
+        '861eb2d4-0a97-414e-bfe8-7832ada378f3',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/b2.png',
+        '2026-11-24 02:56:07.916297'
+    ),
+    (
+        78,
+        '',
+        '861eb2d4-0a97-414e-bfe8-7832ada378f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/c2.png',
+        '2026-11-24 02:56:07.917739'
+    ),
+    (
+        79,
+        '',
+        '861eb2d4-0a97-414e-bfe8-7832ada378f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/d2.png',
+        '2026-11-24 02:56:07.919122'
+    ),
+    (
+        80,
+        '',
+        '861eb2d4-0a97-414e-bfe8-7832ada378f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/e2.png',
+        '2026-11-24 02:56:07.920480'
+    ),
+    (
+        81,
+        '',
+        '861eb2d4-0a97-414e-bfe8-7832ada378f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/f2.png',
+        '2026-11-24 02:56:07.921855'
+    ),
+    (
+        82,
+        '',
+        '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/a3.png',
+        '2026-11-24 02:56:07.924581'
+    ),
+    (
+        83,
+        '',
+        '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/b3.png',
+        '2026-11-24 02:56:07.925933'
+    ),
+    (
+        84,
+        '',
+        '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/c3.png',
+        '2026-11-24 02:56:07.927185'
+    ),
+    (
+        85,
+        '',
+        '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/d3.png',
+        '2026-11-24 02:56:07.928503'
+    ),
+    (
+        86,
+        '',
+        '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/e3.png',
+        '2026-11-24 02:56:07.929810'
+    ),
+    (
+        87,
+        '',
+        '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/f3.png',
+        '2026-11-24 02:56:07.931097'
+    ),
+    (
+        88,
+        '',
+        'c6e40d65-818b-4baf-bb93-5affabb5309b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/a4.png',
+        '2026-11-24 02:56:07.933702'
+    ),
+    (
+        89,
+        '',
+        'c6e40d65-818b-4baf-bb93-5affabb5309b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/b4.png',
+        '2026-11-24 02:56:07.935012'
+    ),
+    (
+        90,
+        '',
+        'c6e40d65-818b-4baf-bb93-5affabb5309b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/c4.png',
+        '2026-11-24 02:56:07.936269'
+    ),
+    (
+        91,
+        '',
+        'c6e40d65-818b-4baf-bb93-5affabb5309b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/d4.png',
+        '2026-11-24 02:56:07.937632'
+    ),
+    (
+        92,
+        '',
+        'c6e40d65-818b-4baf-bb93-5affabb5309b',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/e4.png',
+        '2026-11-24 02:56:07.938861'
+    ),
+    (
+        93,
+        '',
+        'c6e40d65-818b-4baf-bb93-5affabb5309b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/f4.png',
+        '2026-11-24 02:56:07.940070'
+    ),
+    (
+        94,
+        '',
+        'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/a1.png',
+        '2026-11-24 02:56:07.944074'
+    ),
+    (
+        95,
+        '',
+        'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/b1.png',
+        '2026-11-24 02:56:07.945360'
+    ),
+    (
+        96,
+        '',
+        'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/c1.png',
+        '2026-11-24 02:56:07.946631'
+    ),
+    (
+        97,
+        '',
+        'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/d1.png',
+        '2026-11-24 02:56:07.947943'
+    ),
+    (
+        98,
+        '',
+        'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/e1.png',
+        '2026-11-24 02:56:07.949233'
+    ),
+    (
+        99,
+        '',
+        'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/a2.png',
+        '2026-11-24 02:56:07.951888'
+    ),
+    (
+        100,
+        '',
+        'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/b2.png',
+        '2026-11-24 02:56:07.953189'
+    ),
+    (
+        101,
+        '',
+        'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/c2.png',
+        '2026-11-24 02:56:07.954483'
+    ),
+    (
+        102,
+        '',
+        'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/d2.png',
+        '2026-11-24 02:56:07.955869'
+    ),
+    (
+        103,
+        '',
+        'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/e2.png',
+        '2026-11-24 02:56:07.957159'
+    ),
+    (
+        104,
+        '',
+        '3d2bc9b9-4470-4df6-bf0f-edda89827926',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/a1.png',
+        '2026-11-24 02:56:07.961128'
+    ),
+    (
+        105,
+        '',
+        '3d2bc9b9-4470-4df6-bf0f-edda89827926',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/b1.png',
+        '2026-11-24 02:56:07.962454'
+    ),
+    (
+        106,
+        '',
+        '3d2bc9b9-4470-4df6-bf0f-edda89827926',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/c1.png',
+        '2026-11-24 02:56:07.963754'
+    ),
+    (
+        107,
+        '',
+        '3d2bc9b9-4470-4df6-bf0f-edda89827926',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/d1.png',
+        '2026-11-24 02:56:07.965082'
+    ),
+    (
+        108,
+        '',
+        '3d2bc9b9-4470-4df6-bf0f-edda89827926',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/e1.png',
+        '2026-11-24 02:56:07.966485'
+    ),
+    (
+        109,
+        '',
+        '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/a2.png',
+        '2026-11-24 02:56:07.968991'
+    ),
+    (
+        110,
+        '',
+        '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/b2.png',
+        '2026-11-24 02:56:07.970243'
+    ),
+    (
+        111,
+        '',
+        '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/c2.png',
+        '2026-11-24 02:56:07.971606'
+    ),
+    (
+        112,
+        '',
+        '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/d2.png',
+        '2026-11-24 02:56:07.972954'
+    ),
+    (
+        113,
+        '',
+        '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/e2.png',
+        '2026-11-24 02:56:07.974268'
+    ),
+    (
+        114,
+        '',
+        '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/a3.png',
+        '2026-11-24 02:56:07.979060'
+    ),
+    (
+        115,
+        '',
+        '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/b3.png',
+        '2026-11-24 02:56:07.980451'
+    ),
+    (
+        116,
+        '',
+        '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/c3.png',
+        '2026-11-24 02:56:07.981694'
+    ),
+    (
+        117,
+        '',
+        '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/d3.png',
+        '2026-11-24 02:56:07.983045'
+    ),
+    (
+        118,
+        '',
+        '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/e3.png',
+        '2026-11-24 02:56:07.984423'
+    ),
+    (
+        119,
+        '',
+        '09a63ead-2025-499e-8ba6-62bbf989dd38',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/a4.png',
+        '2026-11-24 02:56:07.986984'
+    ),
+    (
+        120,
+        '',
+        '09a63ead-2025-499e-8ba6-62bbf989dd38',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/b4.png',
+        '2026-11-24 02:56:07.988152'
+    ),
+    (
+        121,
+        '',
+        '09a63ead-2025-499e-8ba6-62bbf989dd38',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/c4.png',
+        '2026-11-24 02:56:07.989457'
+    ),
+    (
+        122,
+        '',
+        '09a63ead-2025-499e-8ba6-62bbf989dd38',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/d4.png',
+        '2026-11-24 02:56:07.990690'
+    ),
+    (
+        123,
+        '',
+        '09a63ead-2025-499e-8ba6-62bbf989dd38',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/e4.png',
+        '2026-11-24 02:56:07.991889'
+    ),
+    (
+        124,
+        '',
+        'fa71f813-afce-4114-bc58-9e20cd350196',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/a5.png',
+        '2026-11-24 02:56:07.994322'
+    ),
+    (
+        125,
+        '',
+        'fa71f813-afce-4114-bc58-9e20cd350196',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/b5.png',
+        '2026-11-24 02:56:07.995609'
+    ),
+    (
+        126,
+        '',
+        'fa71f813-afce-4114-bc58-9e20cd350196',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/c5.png',
+        '2026-11-24 02:56:07.996906'
+    ),
+    (
+        127,
+        '',
+        'fa71f813-afce-4114-bc58-9e20cd350196',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/d5.png',
+        '2026-11-24 02:56:07.998105'
+    ),
+    (
+        128,
+        '',
+        'fa71f813-afce-4114-bc58-9e20cd350196',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/e5.png',
+        '2026-11-24 02:56:07.999427'
+    ),
+    (
+        129,
+        '',
+        'dd5e121e-c281-4484-bacd-4fecd112cf47',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/a6.png',
+        '2026-11-24 02:56:08.002046'
+    ),
+    (
+        130,
+        '',
+        'dd5e121e-c281-4484-bacd-4fecd112cf47',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/b6.png',
+        '2026-11-24 02:56:08.003373'
+    ),
+    (
+        131,
+        '',
+        'dd5e121e-c281-4484-bacd-4fecd112cf47',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/c6.png',
+        '2026-11-24 02:56:08.004627'
+    ),
+    (
+        132,
+        '',
+        'dd5e121e-c281-4484-bacd-4fecd112cf47',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/d6.png',
+        '2026-11-24 02:56:08.005829'
+    ),
+    (
+        133,
+        '',
+        'dd5e121e-c281-4484-bacd-4fecd112cf47',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/e6.png',
+        '2026-11-24 02:56:08.006989'
+    ),
+    (
+        134,
+        '',
+        'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/a1.png',
+        '2026-11-24 02:56:08.010430'
+    ),
+    (
+        135,
+        '',
+        'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/b1.png',
+        '2026-11-24 02:56:08.011798'
+    ),
+    (
+        136,
+        '',
+        'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/c1.png',
+        '2026-11-24 02:56:08.013146'
+    ),
+    (
+        137,
+        '',
+        'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/d1.png',
+        '2026-11-24 02:56:08.014540'
+    ),
+    (
+        138,
+        '',
+        'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/e1.png',
+        '2026-11-24 02:56:08.016601'
+    ),
+    (
+        139,
+        '',
+        '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/a2.png',
+        '2026-11-24 02:56:08.019466'
+    ),
+    (
+        140,
+        '',
+        '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/b2.png',
+        '2026-11-24 02:56:08.020822'
+    ),
+    (
+        141,
+        '',
+        '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/c2.png',
+        '2026-11-24 02:56:08.022149'
+    ),
+    (
+        142,
+        '',
+        '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/d2.png',
+        '2026-11-24 02:56:08.023526'
+    ),
+    (
+        143,
+        '',
+        '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/e2.png',
+        '2026-11-24 02:56:08.024846'
+    ),
+    (
+        144,
+        '',
+        '23a41366-c6b3-4549-b05e-18cabeb6e187',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/a3.png',
+        '2026-11-24 02:56:08.027457'
+    ),
+    (
+        145,
+        '',
+        '23a41366-c6b3-4549-b05e-18cabeb6e187',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/b3.png',
+        '2026-11-24 02:56:08.028699'
+    ),
+    (
+        146,
+        '',
+        '23a41366-c6b3-4549-b05e-18cabeb6e187',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/c3.png',
+        '2026-11-24 02:56:08.029973'
+    ),
+    (
+        147,
+        '',
+        '23a41366-c6b3-4549-b05e-18cabeb6e187',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/d3.png',
+        '2026-11-24 02:56:08.032482'
+    ),
+    (
+        148,
+        '',
+        '23a41366-c6b3-4549-b05e-18cabeb6e187',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/e3.png',
+        '2026-11-24 02:56:08.040023'
+    ),
+    (
+        149,
+        '',
+        '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/a4.png',
+        '2026-11-24 02:56:08.043494'
+    ),
+    (
+        150,
+        '',
+        '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/b4.png',
+        '2026-11-24 02:56:08.044953'
+    ),
+    (
+        151,
+        '',
+        '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/c4.png',
+        '2026-11-24 02:56:08.046327'
+    ),
+    (
+        152,
+        '',
+        '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/d4.png',
+        '2026-11-24 02:56:08.047771'
+    ),
+    (
+        153,
+        '',
+        '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/e4.png',
+        '2026-11-24 02:56:08.049155'
+    ),
+    (
+        154,
+        '',
+        'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/a5.png',
+        '2026-11-24 02:56:08.051700'
+    ),
+    (
+        155,
+        '',
+        'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/b5.png',
+        '2026-11-24 02:56:08.052988'
+    ),
+    (
+        156,
+        '',
+        'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/c5.png',
+        '2026-11-24 02:56:08.054285'
+    ),
+    (
+        157,
+        '',
+        'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/d5.png',
+        '2026-11-24 02:56:08.055694'
+    ),
+    (
+        158,
+        '',
+        'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/e5.png',
+        '2026-11-24 02:56:08.056979'
+    ),
+    (
+        159,
+        '',
+        '8793184d-d53e-429f-93a4-04ff268ede44',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/a6.png',
+        '2026-11-24 02:56:08.059467'
+    ),
+    (
+        160,
+        '',
+        '8793184d-d53e-429f-93a4-04ff268ede44',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/b6.png',
+        '2026-11-24 02:56:08.060719'
+    ),
+    (
+        161,
+        '',
+        '8793184d-d53e-429f-93a4-04ff268ede44',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/c6.png',
+        '2026-11-24 02:56:08.062045'
+    ),
+    (
+        162,
+        '',
+        '8793184d-d53e-429f-93a4-04ff268ede44',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/d6.png',
+        '2026-11-24 02:56:08.063360'
+    ),
+    (
+        163,
+        '',
+        '8793184d-d53e-429f-93a4-04ff268ede44',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/e6.png',
+        '2026-11-24 02:56:08.064707'
+    ),
+    (
+        164,
+        '',
+        '72dfeea6-1514-4388-9f43-09a08283eeb0',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/a7.png',
+        '2026-11-24 02:56:08.067511'
+    ),
+    (
+        165,
+        '',
+        '72dfeea6-1514-4388-9f43-09a08283eeb0',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/b7.png',
+        '2026-11-24 02:56:08.068939'
+    ),
+    (
+        166,
+        '',
+        '72dfeea6-1514-4388-9f43-09a08283eeb0',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/c7.png',
+        '2026-11-24 02:56:08.070309'
+    ),
+    (
+        167,
+        '',
+        '72dfeea6-1514-4388-9f43-09a08283eeb0',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/d7.png',
+        '2026-11-24 02:56:08.071637'
+    ),
+    (
+        168,
+        '',
+        '72dfeea6-1514-4388-9f43-09a08283eeb0',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/e7.png',
+        '2026-11-24 02:56:08.072993'
+    ),
+    (
+        169,
+        '',
+        '2a9683d4-b5f2-4500-bab7-919d127e29e5',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/a8.png',
+        '2026-11-24 02:56:08.075712'
+    ),
+    (
+        170,
+        '',
+        '2a9683d4-b5f2-4500-bab7-919d127e29e5',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/b8.png',
+        '2026-11-24 02:56:08.076974'
+    ),
+    (
+        171,
+        '',
+        '2a9683d4-b5f2-4500-bab7-919d127e29e5',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/c8.png',
+        '2026-11-24 02:56:08.078180'
+    ),
+    (
+        172,
+        '',
+        '2a9683d4-b5f2-4500-bab7-919d127e29e5',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/d8.png',
+        '2026-11-24 02:56:08.079443'
+    ),
+    (
+        173,
+        '',
+        '2a9683d4-b5f2-4500-bab7-919d127e29e5',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/e8.png',
+        '2026-11-24 02:56:08.080761'
+    ),
+    (
+        174,
+        '',
+        'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/a1.png',
+        '2026-11-24 02:56:08.084601'
+    ),
+    (
+        175,
+        '',
+        'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/b1.png',
+        '2026-11-24 02:56:08.085988'
+    ),
+    (
+        176,
+        '',
+        'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/c1.png',
+        '2026-11-24 02:56:08.087285'
+    ),
+    (
+        177,
+        '',
+        'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/d1.png',
+        '2026-11-24 02:56:08.088635'
+    ),
+    (
+        178,
+        '',
+        'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/e1.png',
+        '2026-11-24 02:56:08.089891'
+    ),
+    (
+        179,
+        '',
+        'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/f1.png',
+        '2026-11-24 02:56:08.091184'
+    ),
+    (
+        180,
+        '',
+        '1aff3ad3-c255-4046-a01f-2c602018c924',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/a2.png',
+        '2026-11-24 02:56:08.093787'
+    ),
+    (
+        181,
+        '',
+        '1aff3ad3-c255-4046-a01f-2c602018c924',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/b2.png',
+        '2026-11-24 02:56:08.095054'
+    ),
+    (
+        182,
+        '',
+        '1aff3ad3-c255-4046-a01f-2c602018c924',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/c2.png',
+        '2026-11-24 02:56:08.096301'
+    ),
+    (
+        183,
+        '',
+        '1aff3ad3-c255-4046-a01f-2c602018c924',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/d2.png',
+        '2026-11-24 02:56:08.098533'
+    ),
+    (
+        184,
+        '',
+        '1aff3ad3-c255-4046-a01f-2c602018c924',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/e2.png',
+        '2026-11-24 02:56:08.099902'
+    ),
+    (
+        185,
+        '',
+        '1aff3ad3-c255-4046-a01f-2c602018c924',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/f2.png',
+        '2026-11-24 02:56:08.101178'
+    ),
+    (
+        186,
+        '',
+        'c59fefb8-f478-4c03-b134-390eb01d5206',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/a3.png',
+        '2026-11-24 02:56:08.103954'
+    ),
+    (
+        187,
+        '',
+        'c59fefb8-f478-4c03-b134-390eb01d5206',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/b3.png',
+        '2026-11-24 02:56:08.105318'
+    ),
+    (
+        188,
+        '',
+        'c59fefb8-f478-4c03-b134-390eb01d5206',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/c3.png',
+        '2026-11-24 02:56:08.106621'
+    ),
+    (
+        189,
+        '',
+        'c59fefb8-f478-4c03-b134-390eb01d5206',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/d3.png',
+        '2026-11-24 02:56:08.107911'
+    ),
+    (
+        190,
+        '',
+        'c59fefb8-f478-4c03-b134-390eb01d5206',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/e3.png',
+        '2026-11-24 02:56:08.109143'
+    ),
+    (
+        191,
+        '',
+        'c59fefb8-f478-4c03-b134-390eb01d5206',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/f3.png',
+        '2026-11-24 02:56:08.110497'
+    ),
+    (
+        192,
+        '',
+        'e70bbb85-04a8-4153-b030-85bad279b90c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/a1.png',
+        '2026-11-24 02:56:08.114401'
+    ),
+    (
+        193,
+        '',
+        'e70bbb85-04a8-4153-b030-85bad279b90c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/b1.png',
+        '2026-11-24 02:56:08.115676'
+    ),
+    (
+        194,
+        '',
+        'e70bbb85-04a8-4153-b030-85bad279b90c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/c1.png',
+        '2026-11-24 02:56:08.116957'
+    ),
+    (
+        195,
+        '',
+        'e70bbb85-04a8-4153-b030-85bad279b90c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/d1.png',
+        '2026-11-24 02:56:08.118211'
+    ),
+    (
+        196,
+        '',
+        'e70bbb85-04a8-4153-b030-85bad279b90c',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/e1.png',
+        '2026-11-24 02:56:08.119599'
+    ),
+    (
+        197,
+        '',
+        'e70bbb85-04a8-4153-b030-85bad279b90c',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/f1.png',
+        '2026-11-24 02:56:08.120986'
+    ),
+    (
+        198,
+        '',
+        'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/a2.png',
+        '2026-11-24 02:56:08.123583'
+    ),
+    (
+        199,
+        '',
+        'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/b2.png',
+        '2026-11-24 02:56:08.124778'
+    ),
+    (
+        200,
+        '',
+        'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/c2.png',
+        '2026-11-24 02:56:08.126041'
+    ),
+    (
+        201,
+        '',
+        'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/d2.png',
+        '2026-11-24 02:56:08.127410'
+    ),
+    (
+        202,
+        '',
+        'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/e2.png',
+        '2026-11-24 02:56:08.128722'
+    ),
+    (
+        203,
+        '',
+        'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/f2.png',
+        '2026-11-24 02:56:08.129955'
+    ),
+    (
+        204,
+        '',
+        'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/a3.png',
+        '2026-11-24 02:56:08.132531'
+    ),
+    (
+        205,
+        '',
+        'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/b3.png',
+        '2026-11-24 02:56:08.133833'
+    ),
+    (
+        206,
+        '',
+        'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/c3.png',
+        '2026-11-24 02:56:08.135057'
+    ),
+    (
+        207,
+        '',
+        'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/d3.png',
+        '2026-11-24 02:56:08.136376'
+    ),
+    (
+        208,
+        '',
+        'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/e3.png',
+        '2026-11-24 02:56:08.137723'
+    ),
+    (
+        209,
+        '',
+        'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/f3.png',
+        '2026-11-24 02:56:08.139022'
+    ),
+    (
+        210,
+        '',
+        'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/a4.png',
+        '2026-11-24 02:56:08.141855'
+    ),
+    (
+        211,
+        '',
+        'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/b4.png',
+        '2026-11-24 02:56:08.143073'
+    ),
+    (
+        212,
+        '',
+        'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/c4.png',
+        '2026-11-24 02:56:08.144300'
+    ),
+    (
+        213,
+        '',
+        'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/d4.png',
+        '2026-11-24 02:56:08.145654'
+    ),
+    (
+        214,
+        '',
+        'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/e4.png',
+        '2026-11-24 02:56:08.146995'
+    ),
+    (
+        215,
+        '',
+        'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/f4.png',
+        '2026-11-24 02:56:08.148340'
+    ),
+    (
+        216,
+        '',
+        'b6446358-a61f-4c7c-8bee-a4a9051fe500',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/a5.png',
+        '2026-11-24 02:56:08.151054'
+    ),
+    (
+        217,
+        '',
+        'b6446358-a61f-4c7c-8bee-a4a9051fe500',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/b5.png',
+        '2026-11-24 02:56:08.152395'
+    ),
+    (
+        218,
+        '',
+        'b6446358-a61f-4c7c-8bee-a4a9051fe500',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/c5.png',
+        '2026-11-24 02:56:08.156904'
+    ),
+    (
+        219,
+        '',
+        'b6446358-a61f-4c7c-8bee-a4a9051fe500',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/d5.png',
+        '2026-11-24 02:56:08.158636'
+    ),
+    (
+        220,
+        '',
+        'b6446358-a61f-4c7c-8bee-a4a9051fe500',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/e5.png',
+        '2026-11-24 02:56:08.160108'
+    ),
+    (
+        221,
+        '',
+        'b6446358-a61f-4c7c-8bee-a4a9051fe500',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/f5.png',
+        '2026-11-24 02:56:08.161525'
+    ),
+    (
+        222,
+        '',
+        '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/a1.png',
+        '2026-11-24 02:56:08.164346'
+    ),
+    (
+        223,
+        '',
+        '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/b1.png',
+        '2026-11-24 02:56:08.165918'
+    ),
+    (
+        224,
+        '',
+        '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/c1.png',
+        '2026-11-24 02:56:08.167258'
+    ),
+    (
+        225,
+        '',
+        '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/d1.png',
+        '2026-11-24 02:56:08.168501'
+    ),
+    (
+        226,
+        '',
+        '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/e1.png',
+        '2026-11-24 02:56:08.169719'
+    ),
+    (
+        227,
+        '',
+        '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/f1.png',
+        '2026-11-24 02:56:08.171094'
+    ),
+    (
+        228,
+        '',
+        'cd1ead89-4232-4161-aaa7-a21cc0674483',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/a2.png',
+        '2026-11-24 02:56:08.174016'
+    ),
+    (
+        229,
+        '',
+        'cd1ead89-4232-4161-aaa7-a21cc0674483',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/b2.png',
+        '2026-11-24 02:56:08.175264'
+    ),
+    (
+        230,
+        '',
+        'cd1ead89-4232-4161-aaa7-a21cc0674483',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/c2.png',
+        '2026-11-24 02:56:08.176534'
+    ),
+    (
+        231,
+        '',
+        'cd1ead89-4232-4161-aaa7-a21cc0674483',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/d2.png',
+        '2026-11-24 02:56:08.177811'
+    ),
+    (
+        232,
+        '',
+        'cd1ead89-4232-4161-aaa7-a21cc0674483',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/e2.png',
+        '2026-11-24 02:56:08.179018'
+    ),
+    (
+        233,
+        '',
+        'cd1ead89-4232-4161-aaa7-a21cc0674483',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/f2.png',
+        '2026-11-24 02:56:08.180317'
+    ),
+    (
+        234,
+        '',
+        '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/a3.png',
+        '2026-11-24 02:56:08.183004'
+    ),
+    (
+        235,
+        '',
+        '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/b3.png',
+        '2026-11-24 02:56:08.184280'
+    ),
+    (
+        236,
+        '',
+        '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/c3.png',
+        '2026-11-24 02:56:08.185603'
+    ),
+    (
+        237,
+        '',
+        '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/d3.png',
+        '2026-11-24 02:56:08.186950'
+    ),
+    (
+        238,
+        '',
+        '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/e3.png',
+        '2026-11-24 02:56:08.188276'
+    ),
+    (
+        239,
+        '',
+        '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/f3.png',
+        '2026-11-24 02:56:08.189631'
+    ),
+    (
+        240,
+        '',
+        '0e0daea5-8241-4433-b0d3-5e639ab2439d',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/a4.png',
+        '2026-11-24 02:56:08.192253'
+    ),
+    (
+        241,
+        '',
+        '0e0daea5-8241-4433-b0d3-5e639ab2439d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/b4.png',
+        '2026-11-24 02:56:08.193563'
+    ),
+    (
+        242,
+        '',
+        '0e0daea5-8241-4433-b0d3-5e639ab2439d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/c4.png',
+        '2026-11-24 02:56:08.194865'
+    ),
+    (
+        243,
+        '',
+        '0e0daea5-8241-4433-b0d3-5e639ab2439d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/d4.png',
+        '2026-11-24 02:56:08.196126'
+    ),
+    (
+        244,
+        '',
+        '0e0daea5-8241-4433-b0d3-5e639ab2439d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/e4.png',
+        '2026-11-24 02:56:08.197480'
+    ),
+    (
+        245,
+        '',
+        '0e0daea5-8241-4433-b0d3-5e639ab2439d',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/f4.png',
+        '2026-11-24 02:56:08.198745'
+    ),
+    (
+        246,
+        '',
+        'ecd01e62-7921-4fad-a185-867aa85dcd59',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/a5.png',
+        '2026-11-24 02:56:08.201332'
+    ),
+    (
+        247,
+        '',
+        'ecd01e62-7921-4fad-a185-867aa85dcd59',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/b5.png',
+        '2026-11-24 02:56:08.202594'
+    ),
+    (
+        248,
+        '',
+        'ecd01e62-7921-4fad-a185-867aa85dcd59',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/c5.png',
+        '2026-11-24 02:56:08.203872'
+    ),
+    (
+        249,
+        '',
+        'ecd01e62-7921-4fad-a185-867aa85dcd59',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/d5.png',
+        '2026-11-24 02:56:08.205091'
+    ),
+    (
+        250,
+        '',
+        'ecd01e62-7921-4fad-a185-867aa85dcd59',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/e5.png',
+        '2026-11-24 02:56:08.206378'
+    ),
+    (
+        251,
+        '',
+        'ecd01e62-7921-4fad-a185-867aa85dcd59',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/f5.png',
+        '2026-11-24 02:56:08.207741'
+    ),
+    (
+        252,
+        '',
+        '574d0b24-fe37-4dd7-88a7-250957e57e65',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/a6.png',
+        '2026-11-24 02:56:08.210457'
+    ),
+    (
+        253,
+        '',
+        '574d0b24-fe37-4dd7-88a7-250957e57e65',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/b6.png',
+        '2026-11-24 02:56:08.211716'
+    ),
+    (
+        254,
+        '',
+        '574d0b24-fe37-4dd7-88a7-250957e57e65',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/c6.png',
+        '2026-11-24 02:56:08.214174'
+    ),
+    (
+        255,
+        '',
+        '574d0b24-fe37-4dd7-88a7-250957e57e65',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/d6.png',
+        '2026-11-24 02:56:08.216081'
+    ),
+    (
+        256,
+        '',
+        '574d0b24-fe37-4dd7-88a7-250957e57e65',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/e6.png',
+        '2026-11-24 02:56:08.217665'
+    ),
+    (
+        257,
+        '',
+        '574d0b24-fe37-4dd7-88a7-250957e57e65',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/f6.png',
+        '2026-11-24 02:56:08.219018'
+    ),
+    (
+        258,
+        '',
+        'a6340214-bba1-450e-bb10-0d6a839aaad3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/a7.png',
+        '2026-11-24 02:56:08.221974'
+    ),
+    (
+        259,
+        '',
+        'a6340214-bba1-450e-bb10-0d6a839aaad3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/b7.png',
+        '2026-11-24 02:56:08.223373'
+    ),
+    (
+        260,
+        '',
+        'a6340214-bba1-450e-bb10-0d6a839aaad3',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/c7.png',
+        '2026-11-24 02:56:08.224692'
+    ),
+    (
+        261,
+        '',
+        'a6340214-bba1-450e-bb10-0d6a839aaad3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/d7.png',
+        '2026-11-24 02:56:08.225970'
+    ),
+    (
+        262,
+        '',
+        'a6340214-bba1-450e-bb10-0d6a839aaad3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/e7.png',
+        '2026-11-24 02:56:08.227304'
+    ),
+    (
+        263,
+        '',
+        'a6340214-bba1-450e-bb10-0d6a839aaad3',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/f7.png',
+        '2026-11-24 02:56:08.228553'
+    ),
+    (
+        264,
+        '',
+        'bd1be57a-0446-4f89-9c44-024f61035986',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/a8.png',
+        '2026-11-24 02:56:08.231233'
+    ),
+    (
+        265,
+        '',
+        'bd1be57a-0446-4f89-9c44-024f61035986',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/b8.png',
+        '2026-11-24 02:56:08.232502'
+    ),
+    (
+        266,
+        '',
+        'bd1be57a-0446-4f89-9c44-024f61035986',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/c8.png',
+        '2026-11-24 02:56:08.233749'
+    ),
+    (
+        267,
+        '',
+        'bd1be57a-0446-4f89-9c44-024f61035986',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/d8.png',
+        '2026-11-24 02:56:08.235021'
+    ),
+    (
+        268,
+        '',
+        'bd1be57a-0446-4f89-9c44-024f61035986',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/e8.png',
+        '2026-11-24 02:56:08.236243'
+    ),
+    (
+        269,
+        '',
+        'bd1be57a-0446-4f89-9c44-024f61035986',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/f8.png',
+        '2026-11-24 02:56:08.237512'
+    ),
+    (
+        270,
+        '',
+        '7acfa658-2781-4f5c-871a-7676111905db',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/a1.png',
+        '2026-11-24 02:56:08.241318'
+    ),
+    (
+        271,
+        '',
+        '7acfa658-2781-4f5c-871a-7676111905db',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/b1.png',
+        '2026-11-24 02:56:08.242559'
+    ),
+    (
+        272,
+        '',
+        '7acfa658-2781-4f5c-871a-7676111905db',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/c1.png',
+        '2026-11-24 02:56:08.243810'
+    ),
+    (
+        273,
+        '',
+        '7acfa658-2781-4f5c-871a-7676111905db',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/d1.png',
+        '2026-11-24 02:56:08.245056'
+    ),
+    (
+        274,
+        '',
+        '7acfa658-2781-4f5c-871a-7676111905db',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/e1.png',
+        '2026-11-24 02:56:08.246256'
+    ),
+    (
+        275,
+        '',
+        '88813284-ea34-47c6-a51b-68dc43615636',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/a2.png',
+        '2026-11-24 02:56:08.249029'
+    ),
+    (
+        276,
+        '',
+        '88813284-ea34-47c6-a51b-68dc43615636',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/b2.png',
+        '2026-11-24 02:56:08.250445'
+    ),
+    (
+        277,
+        '',
+        '88813284-ea34-47c6-a51b-68dc43615636',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/c2.png',
+        '2026-11-24 02:56:08.251757'
+    ),
+    (
+        278,
+        '',
+        '88813284-ea34-47c6-a51b-68dc43615636',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/d2.png',
+        '2026-11-24 02:56:08.252945'
+    ),
+    (
+        279,
+        '',
+        '88813284-ea34-47c6-a51b-68dc43615636',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/e2.png',
+        '2026-11-24 02:56:08.254167'
+    ),
+    (
+        280,
+        '',
+        '82c70efd-a667-4ce3-9fab-97fd86b295c4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/a3.png',
+        '2026-11-24 02:56:08.256734'
+    ),
+    (
+        281,
+        '',
+        '82c70efd-a667-4ce3-9fab-97fd86b295c4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/b3.png',
+        '2026-11-24 02:56:08.258030'
+    ),
+    (
+        282,
+        '',
+        '82c70efd-a667-4ce3-9fab-97fd86b295c4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/c3.png',
+        '2026-11-24 02:56:08.259279'
+    ),
+    (
+        283,
+        '',
+        '82c70efd-a667-4ce3-9fab-97fd86b295c4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/d3.png',
+        '2026-11-24 02:56:08.260477'
+    ),
+    (
+        284,
+        '',
+        '82c70efd-a667-4ce3-9fab-97fd86b295c4',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/e3.png',
+        '2026-11-24 02:56:08.261717'
+    ),
+    (
+        285,
+        '',
+        'e25e9adb-7da1-414e-9806-43632eac08ad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/a1.png',
+        '2026-11-24 02:56:08.265460'
+    ),
+    (
+        286,
+        '',
+        'e25e9adb-7da1-414e-9806-43632eac08ad',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/b1.png',
+        '2026-11-24 02:56:08.266688'
+    ),
+    (
+        287,
+        '',
+        'e25e9adb-7da1-414e-9806-43632eac08ad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/c1.png',
+        '2026-11-24 02:56:08.268018'
+    ),
+    (
+        288,
+        '',
+        'e25e9adb-7da1-414e-9806-43632eac08ad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/d1.png',
+        '2026-11-24 02:56:08.269175'
+    ),
+    (
+        289,
+        '',
+        'e25e9adb-7da1-414e-9806-43632eac08ad',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/e1.png',
+        '2026-11-24 02:56:08.271200'
+    ),
+    (
+        290,
+        '',
+        'a569be2a-25c4-497f-9c87-ab284c527b30',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/a2.png',
+        '2026-11-24 02:56:08.274108'
+    ),
+    (
+        291,
+        '',
+        'a569be2a-25c4-497f-9c87-ab284c527b30',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/b2.png',
+        '2026-11-24 02:56:08.275407'
+    ),
+    (
+        292,
+        '',
+        'a569be2a-25c4-497f-9c87-ab284c527b30',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/c2.png',
+        '2026-11-24 02:56:08.276610'
+    ),
+    (
+        293,
+        '',
+        'a569be2a-25c4-497f-9c87-ab284c527b30',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/d2.png',
+        '2026-11-24 02:56:08.277931'
+    ),
+    (
+        294,
+        '',
+        'a569be2a-25c4-497f-9c87-ab284c527b30',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/e2.png',
+        '2026-11-24 02:56:08.279290'
+    ),
+    (
+        295,
+        '',
+        '39966a2b-1c36-474c-b328-d71f8275eff7',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/a3.png',
+        '2026-11-24 02:56:08.281754'
+    ),
+    (
+        296,
+        '',
+        '39966a2b-1c36-474c-b328-d71f8275eff7',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/b3.png',
+        '2026-11-24 02:56:08.283024'
+    ),
+    (
+        297,
+        '',
+        '39966a2b-1c36-474c-b328-d71f8275eff7',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/c3.png',
+        '2026-11-24 02:56:08.284284'
+    ),
+    (
+        298,
+        '',
+        '39966a2b-1c36-474c-b328-d71f8275eff7',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/d3.png',
+        '2026-11-24 02:56:08.285550'
+    ),
+    (
+        299,
+        '',
+        '39966a2b-1c36-474c-b328-d71f8275eff7',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/e3.png',
+        '2026-11-24 02:56:08.286777'
+    ),
+    (
+        300,
+        '',
+        '9768ccab-c374-483e-87ed-1830a5d06e94',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/a4.png',
+        '2026-11-24 02:56:08.289154'
+    ),
+    (
+        301,
+        '',
+        '9768ccab-c374-483e-87ed-1830a5d06e94',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/b4.png',
+        '2026-11-24 02:56:08.290359'
+    ),
+    (
+        302,
+        '',
+        '9768ccab-c374-483e-87ed-1830a5d06e94',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/c4.png',
+        '2026-11-24 02:56:08.291610'
+    ),
+    (
+        303,
+        '',
+        '9768ccab-c374-483e-87ed-1830a5d06e94',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/d4.png',
+        '2026-11-24 02:56:08.292855'
+    ),
+    (
+        304,
+        '',
+        '9768ccab-c374-483e-87ed-1830a5d06e94',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/e4.png',
+        '2026-11-24 02:56:08.294068'
+    ),
+    (
+        305,
+        '',
+        'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/a5.png',
+        '2026-11-24 02:56:08.296577'
+    ),
+    (
+        306,
+        '',
+        'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/b5.png',
+        '2026-11-24 02:56:08.297813'
+    ),
+    (
+        307,
+        '',
+        'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/c5.png',
+        '2026-11-24 02:56:08.299132'
+    ),
+    (
+        308,
+        '',
+        'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/d5.png',
+        '2026-11-24 02:56:08.300412'
+    ),
+    (
+        309,
+        '',
+        'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/e5.png',
+        '2026-11-24 02:56:08.301705'
+    ),
+    (
+        310,
+        '',
+        '1d0071d8-a359-432c-8ffa-50e7abcba97f',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/a1.png',
+        '2026-11-24 02:56:08.304293'
+    ),
+    (
+        311,
+        '',
+        '1d0071d8-a359-432c-8ffa-50e7abcba97f',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/b1.png',
+        '2026-11-24 02:56:08.305576'
+    ),
+    (
+        312,
+        '',
+        '1d0071d8-a359-432c-8ffa-50e7abcba97f',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/c1.png',
+        '2026-11-24 02:56:08.306845'
+    ),
+    (
+        313,
+        '',
+        '1d0071d8-a359-432c-8ffa-50e7abcba97f',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/d1.png',
+        '2026-11-24 02:56:08.308117'
+    ),
+    (
+        314,
+        '',
+        '1d0071d8-a359-432c-8ffa-50e7abcba97f',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/e1.png',
+        '2026-11-24 02:56:08.309323'
+    ),
+    (
+        315,
+        '',
+        '1ef32220-91a4-405c-bef8-4d58925c2442',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/a2.png',
+        '2026-11-24 02:56:08.312006'
+    ),
+    (
+        316,
+        '',
+        '1ef32220-91a4-405c-bef8-4d58925c2442',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/b2.png',
+        '2026-11-24 02:56:08.313245'
+    ),
+    (
+        317,
+        '',
+        '1ef32220-91a4-405c-bef8-4d58925c2442',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/c2.png',
+        '2026-11-24 02:56:08.314413'
+    ),
+    (
+        318,
+        '',
+        '1ef32220-91a4-405c-bef8-4d58925c2442',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/d2.png',
+        '2026-11-24 02:56:08.315591'
+    ),
+    (
+        319,
+        '',
+        '1ef32220-91a4-405c-bef8-4d58925c2442',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/e2.png',
+        '2026-11-24 02:56:08.316895'
+    ),
+    (
+        320,
+        '',
+        '9780842d-89e4-4e50-8c09-0ef148d89ae8',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/a3.png',
+        '2026-11-24 02:56:08.319414'
+    ),
+    (
+        321,
+        '',
+        '9780842d-89e4-4e50-8c09-0ef148d89ae8',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/b3.png',
+        '2026-11-24 02:56:08.320715'
+    ),
+    (
+        322,
+        '',
+        '9780842d-89e4-4e50-8c09-0ef148d89ae8',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/c3.png',
+        '2026-11-24 02:56:08.321899'
+    ),
+    (
+        323,
+        '',
+        '9780842d-89e4-4e50-8c09-0ef148d89ae8',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/d3.png',
+        '2026-11-24 02:56:08.323179'
+    ),
+    (
+        324,
+        '',
+        '9780842d-89e4-4e50-8c09-0ef148d89ae8',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/e3.png',
+        '2026-11-24 02:56:08.324440'
+    ),
+    (
+        325,
+        '',
+        'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/a4.png',
+        '2026-11-24 02:56:08.328973'
+    ),
+    (
+        326,
+        '',
+        'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/b4.png',
+        '2026-11-24 02:56:08.330367'
+    ),
+    (
+        327,
+        '',
+        'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/c4.png',
+        '2026-11-24 02:56:08.331754'
+    ),
+    (
+        328,
+        '',
+        'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/d4.png',
+        '2026-11-24 02:56:08.333121'
+    ),
+    (
+        329,
+        '',
+        'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/e4.png',
+        '2026-11-24 02:56:08.334484'
+    ),
+    (
+        330,
+        '',
+        '475116ba-3509-4132-a483-6d57e6cce112',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/a5.png',
+        '2026-11-24 02:56:08.337295'
+    ),
+    (
+        331,
+        '',
+        '475116ba-3509-4132-a483-6d57e6cce112',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/b5.png',
+        '2026-11-24 02:56:08.338490'
+    ),
+    (
+        332,
+        '',
+        '475116ba-3509-4132-a483-6d57e6cce112',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/c5.png',
+        '2026-11-24 02:56:08.339747'
+    ),
+    (
+        333,
+        '',
+        '475116ba-3509-4132-a483-6d57e6cce112',
+        1,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/d5.png',
+        '2026-11-24 02:56:08.340994'
+    ),
+    (
+        334,
+        '',
+        '475116ba-3509-4132-a483-6d57e6cce112',
+        0,
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/e5.png',
+        '2026-11-24 02:56:08.342547'
+    ),
+    (
+        335,
+        'Saya orang optimis',
+        '745d6575-556d-4b0a-a4fc-a2d502e1dbe6',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.125330'
+    ),
+    (
+        336,
+        'Saya orang pesimis',
+        '745d6575-556d-4b0a-a4fc-a2d502e1dbe6',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.126701'
+    ),
+    (
+        337,
+        'Saya seorang pekerja keras',
+        '15158f4b-033d-457d-923b-728d54c160f3',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.130944'
+    ),
+    (
+        338,
+        'Saya tidak suka uring - uringan',
+        '15158f4b-033d-457d-923b-728d54c160f3',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.132316'
+    ),
+    (
+        339,
+        'Saya suka menghasilkan pekerjaan yang lebih baik daripada orang lain',
+        'd235fdf7-2553-4712-98c7-8dff988f8531',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.135151'
+    ),
+    (
+        340,
+        'Saya akan tetap menangani suatu pekerjaan sampai selesai.',
+        'd235fdf7-2553-4712-98c7-8dff988f8531',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.136465'
+    ),
+    (
+        341,
+        'Saya suka menunjukan pada orang lain cara melakukan sesuatu',
+        '30608680-443e-42a7-9b04-c4700632a83c',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.139174'
+    ),
+    (
+        342,
+        'Saya ingin berusaha sebaik mungkin',
+        '30608680-443e-42a7-9b04-c4700632a83c',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.140654'
+    ),
+    (
+        343,
+        'Saya suka melucu',
+        '2fb38c1c-20e3-40a1-a53a-6988d5dd13e4',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.143413'
+    ),
+    (
+        344,
+        'Saya senang memberitahu orang lain hal-hal yang harus dikerjakan.',
+        '2fb38c1c-20e3-40a1-a53a-6988d5dd13e4',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.144698'
+    ),
+    (
+        345,
+        'Saya suka bergabung dengan kelompok',
+        'd8b737b0-0c2e-410c-8055-8528d0b82027',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.148232'
+    ),
+    (
+        346,
+        'Saya senang diperhatikan oleh kelompok',
+        'd8b737b0-0c2e-410c-8055-8528d0b82027',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.149698'
+    ),
+    (
+        347,
+        'Saya suka menjalin hubungan pribadi yang akrab',
+        '1f6d793d-545f-4851-a06e-48a53e37de14',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.152940'
+    ),
+    (
+        348,
+        'Saya suka berteman dengan kelompok',
+        '1f6d793d-545f-4851-a06e-48a53e37de14',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.158088'
+    ),
+    (
+        349,
+        'Saya dapat cepat berubah jika merasa perlu',
+        '2af9e8e5-6295-40d4-a896-8618363d41d9',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.162202'
+    ),
+    (
+        350,
+        'Saya suka berusaha menjalin hubungan pribadi yang akrab',
+        '2af9e8e5-6295-40d4-a896-8618363d41d9',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.163900'
+    ),
+    (
+        351,
+        'Saya suka menyerang kembali jika benar-benar disakiti',
+        '21ac4bfe-6f3c-46f3-855d-0921faf4e209',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.166998'
+    ),
+    (
+        352,
+        'Saya suka melakukan hal-hal yang baru dan berbeda',
+        '21ac4bfe-6f3c-46f3-855d-0921faf4e209',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.168412'
+    ),
+    (
+        353,
+        'Saya ingin agar atasan saya menyukai saya',
+        'c1f49a79-4c0c-4faf-9f80-8339ac1ee186',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.171588'
+    ),
+    (
+        354,
+        'Saya suka menegur orang lain jika mereka melakukan kesalahan',
+        'c1f49a79-4c0c-4faf-9f80-8339ac1ee186',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.173099'
+    ),
+    (
+        355,
+        'Saya suka mengikuti petunjuk-petunjuk yang diberikan pada saya',
+        '175497b4-524e-4641-b7b5-2d194ada8837',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.176061'
+    ),
+    (
+        356,
+        'Saya suka menyenangkan orang-orang yang menjadi atasan saya',
+        '175497b4-524e-4641-b7b5-2d194ada8837',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.177418'
+    ),
+    (
+        357,
+        'Saya berusaha keras sekali',
+        '40d8f032-632b-490f-b9ab-ff2152fa5133',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.181632'
+    ),
+    (
+        358,
+        'Saya seorang yang teratur. Saya meletakan segala sesuatu pada tempatnya',
+        '40d8f032-632b-490f-b9ab-ff2152fa5133',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.182883'
+    ),
+    (
+        359,
+        'Saya dapat membuat orang lain melakukan apa yang saya inginkan',
+        'b9de7384-d263-4f05-8e6b-b38c16c1089f',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.185501'
+    ),
+    (
+        360,
+        'Saya tidak mudah marah',
+        'b9de7384-d263-4f05-8e6b-b38c16c1089f',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.186892'
+    ),
+    (
+        361,
+        'Saya suka memberitahu kelompok, hal-hal yang harus mereka kerjakan',
+        '4d398503-20f9-4203-995b-3da5df1d6710',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.189538'
+    ),
+    (
+        362,
+        'Saya selalu bertahan pada suatu pekerjaan sampai selesai',
+        '4d398503-20f9-4203-995b-3da5df1d6710',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.190773'
+    ),
+    (
+        363,
+        'Saya ingin menjadi orang yang penuh gairah dan menarik',
+        'b5b40550-c7eb-4cb1-9632-e0d670adcb44',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.194674'
+    ),
+    (
+        364,
+        'Saya ingin menjadi orang yang sangat berhasil',
+        'b5b40550-c7eb-4cb1-9632-e0d670adcb44',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.196017'
+    ),
+    (
+        365,
+        'Saya ingin menjadi bagian dalam kelompok',
+        '3b8b9d82-4816-4ff0-aced-b7593fe2f719',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.198669'
+    ),
+    (
+        366,
+        'Saya suka membantu orang lain mengambil keputusan',
+        '3b8b9d82-4816-4ff0-aced-b7593fe2f719',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.199985'
+    ),
+    (
+        367,
+        'Saya cemas bila seseorang tidak menyukai saya',
+        '03121b55-f5d8-4f24-8778-75a278618348',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.202569'
+    ),
+    (
+        368,
+        'Saya ingin agar orang lain memperhatikan saya',
+        '03121b55-f5d8-4f24-8778-75a278618348',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.203828'
+    ),
+    (
+        369,
+        'Saya suka mencoba hal-hal baru',
+        '30c66295-7513-4e51-a754-d2807cfb8fa3',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.206668'
+    ),
+    (
+        370,
+        'Saya lebih suka bekerja bersama orang lain daripada sendiri',
+        '30c66295-7513-4e51-a754-d2807cfb8fa3',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.208118'
+    ),
+    (
+        371,
+        'Kadang-kadang saya menyalahkan orang lain jika ada yang tidak beres',
+        '98c705e9-8bcb-4cbc-a89e-ac72172ce948',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.210870'
+    ),
+    (
+        372,
+        'Saya merasa terganggu jika seseorang tidak menyukai saya',
+        '98c705e9-8bcb-4cbc-a89e-ac72172ce948',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.212131'
+    ),
+    (
+        373,
+        'Saya suka menyenangkan orang yang menjadi atasan saya',
+        '4d95ae24-a92e-4f93-a7c9-91939d63e532',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.214783'
+    ),
+    (
+        374,
+        'Saya senang mencoba pekerjaan yang baru dan berbeda',
+        '4d95ae24-a92e-4f93-a7c9-91939d63e532',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.216066'
+    ),
+    (
+        375,
+        'Saya menyukai petunjuk-petunjuk terperinci untuk melaksanakan tugas',
+        '9c0152e1-17d1-4c71-9bef-c4b4022af1ce',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.218641'
+    ),
+    (
+        376,
+        'Saya suka memberitahu orang lain apabila mereka menjengkelkan',
+        '9c0152e1-17d1-4c71-9bef-c4b4022af1ce',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.219995'
+    ),
+    (
+        377,
+        'Saya selalu berusaha keras',
+        '0303cf3b-2558-447c-9674-cae5f8aeabb0',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.224138'
+    ),
+    (
+        378,
+        'Saya selalu melaksanakan setiap langkah dengan sangat hati-hati',
+        '0303cf3b-2558-447c-9674-cae5f8aeabb0',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.226296'
+    ),
+    (
+        379,
+        'Saya seorang pemimpin yang baik',
+        'a31d8d37-a0bb-4fbf-afb4-cb44f0a64d3a',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.230281'
+    ),
+    (
+        380,
+        'Saya menata pekerjaan dengan baik',
+        'a31d8d37-a0bb-4fbf-afb4-cb44f0a64d3a',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.231688'
+    ),
+    (
+        381,
+        'Saya mudah marah',
+        '4113413d-af82-4160-8fd2-c0146fc8bc7c',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.234262'
+    ),
+    (
+        382,
+        'Saya lambat dalam membuat keputusan',
+        '4113413d-af82-4160-8fd2-c0146fc8bc7c',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.235608'
+    ),
+    (
+        383,
+        'Saya suka mengerjakan beberapa tugas pada saat yang bersamaan',
+        'cfe4ea11-5959-4608-8486-f199c297e19e',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.238213'
+    ),
+    (
+        384,
+        'Bila berada dalam satu kelompok, saya suka berdiam diri',
+        'cfe4ea11-5959-4608-8486-f199c297e19e',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.239509'
+    ),
+    (
+        385,
+        'Saya senang sekali bila diundang',
+        '1ba56ddf-76c0-4298-995c-da341b11787f',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.241997'
+    ),
+    (
+        386,
+        'Saya ingin melakukan sesuatu lebih baik dari orang lain',
+        '1ba56ddf-76c0-4298-995c-da341b11787f',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.243257'
+    ),
+    (
+        387,
+        'Saya suka menjalin hubungan pribadi yang akrab',
+        '413dd4a9-d4b7-496b-b82c-28e08708f4f7',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.245753'
+    ),
+    (
+        388,
+        'Saya suka memberikan nasehat pada orang lain',
+        '413dd4a9-d4b7-496b-b82c-28e08708f4f7',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.246968'
+    ),
+    (
+        389,
+        'Saya suka melakukan hal-hal baru dan berbeda',
+        '4cd18617-f652-456a-9bec-01e3669b17e4',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.249587'
+    ),
+    (
+        390,
+        'Saya suka menceritakan bagaimana saya berhasil dalam melakukan sesuatu',
+        '4cd18617-f652-456a-9bec-01e3669b17e4',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.250893'
+    ),
+    (
+        391,
+        'Apabila pendapat saya benar, saya suka mempertahankannya',
+        '232ff1c4-0988-4fcf-addf-94de45fa0ca8',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.253434'
+    ),
+    (
+        392,
+        'Saya ingin menjadi bagian dalam kelompok',
+        '232ff1c4-0988-4fcf-addf-94de45fa0ca8',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.254630'
+    ),
+    (
+        393,
+        'Saya tidak mau berbeda dari orang lain',
+        '85f24317-b9b7-495b-89be-d572d60b5765',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.257312'
+    ),
+    (
+        394,
+        'Saya berusaha akrab dengan orang lain',
+        '85f24317-b9b7-495b-89be-d572d60b5765',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.258775'
+    ),
+    (
+        395,
+        'Saya senang diberitahu bagaimana melakukan suatu pekerjaan',
+        '390a2979-eb67-4f97-92a0-9d6d3558e61e',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.261567'
+    ),
+    (
+        396,
+        'Saya mudah bosan',
+        '390a2979-eb67-4f97-92a0-9d6d3558e61e',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.262868'
+    ),
+    (
+        397,
+        'Saya bekerja keras',
+        'aff42bfc-2ace-489f-a0f1-422e4ff9b4c9',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.266681'
+    ),
+    (
+        398,
+        'Saya banyak berpikir dan membuat rencana',
+        'aff42bfc-2ace-489f-a0f1-422e4ff9b4c9',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.268047'
+    ),
+    (
+        399,
+        'Saya memimpin kelompok',
+        '8377e272-0e78-41d5-835a-82b3a5a3acd6',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.270688'
+    ),
+    (
+        400,
+        'Detail(hal-hal kecil) menarik buat saya',
+        '8377e272-0e78-41d5-835a-82b3a5a3acd6',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.271993'
+    ),
+    (
+        401,
+        'Saya membuat keputusan dengan mudah dan cepat',
+        '44865b78-e21c-4b5a-800b-8bd26c0fdcdb',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.274827'
+    ),
+    (
+        402,
+        'Saya menyimpan barang-barang dengan rapih dan teratur',
+        '44865b78-e21c-4b5a-800b-8bd26c0fdcdb',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.276422'
+    ),
+    (
+        403,
+        'Saya membuat keputusan dengan mudah dan cepat',
+        '37938d15-fd4e-43d1-8f9d-32d76db0c277',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.279741'
+    ),
+    (
+        404,
+        'Saya jarang marah dan sedih',
+        '37938d15-fd4e-43d1-8f9d-32d76db0c277',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.281099'
+    ),
+    (
+        405,
+        'Saya ingin menjadi bagian dalam kelompok',
+        '0f636a8f-9538-4aa5-819c-de438c9a5108',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.283764'
+    ),
+    (
+        406,
+        'Saya ingin melakukan hanya satu pekerjaan dalam satu waktu',
+        '0f636a8f-9538-4aa5-819c-de438c9a5108',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.285163'
+    ),
+    (
+        407,
+        'Saya berusaha berteman secara akrab',
+        '6744e0aa-12f8-470e-ae62-cac6fd6418be',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.287864'
+    ),
+    (
+        408,
+        'Saya berusaha sangat keras untuk menjadi yang terbaik',
+        '6744e0aa-12f8-470e-ae62-cac6fd6418be',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.289120'
+    ),
+    (
+        409,
+        'Saya suka gaya terbaru dalam hal pakaian dan mobil',
+        '0c364528-7fcb-466f-943f-8a5bedf26989',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.291656'
+    ),
+    (
+        410,
+        'Saya suka bertanggung jawab atas orang lain',
+        '0c364528-7fcb-466f-943f-8a5bedf26989',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.292872'
+    ),
+    (
+        411,
+        'Saya senang berdebat',
+        '16169f0f-ebe9-4329-b500-b0d000b1e37a',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.295280'
+    ),
+    (
+        412,
+        'Saya senang mendapat perhatian',
+        '16169f0f-ebe9-4329-b500-b0d000b1e37a',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.296476'
+    ),
+    (
+        413,
+        'Saya suka menyenangkan orang yang menjadi atasan saya',
+        '40d99f3f-9b14-4224-82ed-cbb4be3eb630',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.299034'
+    ),
+    (
+        414,
+        'Saya tertarik untuk menjadi bagian dalam kelompok',
+        '40d99f3f-9b14-4224-82ed-cbb4be3eb630',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.300320'
+    ),
+    (
+        415,
+        'Saya suka mengikuti peraturan dengan hati-hati',
+        '91c3c28d-e417-49a7-8d1a-999c89e9a0b7',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.302804'
+    ),
+    (
+        416,
+        'Saya suka orang lain mengenal saya dengan baik',
+        '91c3c28d-e417-49a7-8d1a-999c89e9a0b7',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.304070'
+    ),
+    (
+        417,
+        'Saya berusaha keras sekali',
+        'e4d4a047-b135-4ad2-956c-311a5404403a',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.307982'
+    ),
+    (
+        418,
+        'Saya sangat marah',
+        'e4d4a047-b135-4ad2-956c-311a5404403a',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.309226'
+    ),
+    (
+        419,
+        'Orang lain berpendapat bahwa saya pemimpin yang baik',
+        'b9731435-ecbf-4267-98eb-84beba45d329',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.311925'
+    ),
+    (
+        420,
+        'Saya berpikir hati-hati dan lama',
+        'b9731435-ecbf-4267-98eb-84beba45d329',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.313246'
+    ),
+    (
+        421,
+        'Saya sering memanfaatkan kesempatan',
+        '4896247b-6ea6-48c9-a18b-f7e6e30ed177',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.316015'
+    ),
+    (
+        422,
+        'Saya suka cerewet mengenai hal-hal yang kecil',
+        '4896247b-6ea6-48c9-a18b-f7e6e30ed177',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.317296'
+    ),
+    (
+        423,
+        'Orang lain berpendapat bahwa saya bekerja cepat',
+        'dd921d95-e1bc-4a94-a646-98e0c7dd90cb',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.319947'
+    ),
+    (
+        424,
+        'Orang lain berpendapat bahwa saya menyimpan segala sesuatu secara teratur dan rapi',
+        'dd921d95-e1bc-4a94-a646-98e0c7dd90cb',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.321210'
+    ),
+    (
+        425,
+        'Saya menyukai permainan dan olah raga',
+        'ddef0352-f8e4-4db5-b566-c396cdacedc1',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.323677'
+    ),
+    (
+        426,
+        'Saya sangat menyenangkan',
+        'ddef0352-f8e4-4db5-b566-c396cdacedc1',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.324906'
+    ),
+    (
+        427,
+        'Saya senang bila orang lain bersikap akrab dan ramah',
+        'f30414df-edf4-49b7-a9d2-de6992ccc8e7',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.327447'
+    ),
+    (
+        428,
+        'Saya selalu berusaha menyelesaikan yang telah saya mulai',
+        'f30414df-edf4-49b7-a9d2-de6992ccc8e7',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.328701'
+    ),
+    (
+        429,
+        'Saya suka bereksperimen dan mencoba hal-hal baru',
+        'd86deb54-31ae-4aa4-b7c1-07b49606d28c',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.332117'
+    ),
+    (
+        430,
+        'saya suka melaksanakan pekerjaan sulit dengan baik',
+        'd86deb54-31ae-4aa4-b7c1-07b49606d28c',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.333388'
+    ),
+    (
+        431,
+        'Saya suka diperlakukan secara adil',
+        '68004f48-7452-4d6a-8689-558b5b45dbed',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.336157'
+    ),
+    (
+        432,
+        'Saya suka memberitahu orang lain cara mengerjakan sesuatu',
+        '68004f48-7452-4d6a-8689-558b5b45dbed',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.337570'
+    ),
+    (
+        433,
+        'Saya melakukan hal-hal yang diharapkan dari saya',
+        '990966b0-024f-4739-b12a-568ab32b2c63',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.340087'
+    ),
+    (
+        434,
+        'Saya suka mendapat peratian',
+        '990966b0-024f-4739-b12a-568ab32b2c63',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.341470'
+    ),
+    (
+        435,
+        'Saya suka petunjuk-petunjuk terperinci untuk melaksanakan sautu tugas',
+        'fce38dad-6efa-4e5c-a98c-32d36cc6646c',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.343928'
+    ),
+    (
+        436,
+        'Sayang senang berada bersama orang lain',
+        'fce38dad-6efa-4e5c-a98c-32d36cc6646c',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.345105'
+    ),
+    (
+        437,
+        'Saya selalu berusaha melakukan pekerjaan secara sempurna',
+        '7b5438df-db26-4610-ba25-7dc4bcbfe131',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.349021'
+    ),
+    (
+        438,
+        'Orang mengatakan bahwa saya hampir tidak pernah lelah',
+        '7b5438df-db26-4610-ba25-7dc4bcbfe131',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.350211'
+    ),
+    (
+        439,
+        'Saya tipe seorang pemimpin',
+        '318f948a-d718-4199-bfc4-b2b4b80fd0b9',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.352671'
+    ),
+    (
+        440,
+        'Saya mudah berteman',
+        '318f948a-d718-4199-bfc4-b2b4b80fd0b9',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.353921'
+    ),
+    (
+        441,
+        'Saya memanfaatkan kesempatan',
+        'cbe12f2c-1a3a-41fc-8a8c-7dc757eaf748',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.356576'
+    ),
+    (
+        442,
+        'Saya banyak sekali berpikir',
+        'cbe12f2c-1a3a-41fc-8a8c-7dc757eaf748',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.357971'
+    ),
+    (
+        443,
+        'Saya bekerja dengan tempo yang cepat dan mantap',
+        '8291d939-56a2-41b9-84f9-e84f5faa1d06',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.360678'
+    ),
+    (
+        444,
+        'Saya senang menangani pekerjaan detail',
+        '8291d939-56a2-41b9-84f9-e84f5faa1d06',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.362172'
+    ),
+    (
+        445,
+        'Saya memiliki banyak tenaga untuk permainan dan olah raga',
+        '5f5b8776-3855-4bdf-bb9c-3cf275be5bbd',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.364776'
+    ),
+    (
+        446,
+        'Saya menyimpan segala sesuatu secara rapi dan teratur',
+        '5f5b8776-3855-4bdf-bb9c-3cf275be5bbd',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.365975'
+    ),
+    (
+        447,
+        'Saya bergaul dengan semua orang',
+        'dbc92e57-8400-4e97-9df3-2fef95d51ebc',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.368613'
+    ),
+    (
+        448,
+        'Saya berwatak tenang',
+        'dbc92e57-8400-4e97-9df3-2fef95d51ebc',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.369919'
+    ),
+    (
+        449,
+        'saya ingin bertemu orang-orang baru dan melakukan hal-hal baru',
+        'a1591d8e-8a96-48f9-a742-b3bd25b475f4',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.372481'
+    ),
+    (
+        450,
+        'Saya selalu ingin  menyelesaikan pekerjaan yang telah saya mulai',
+        'a1591d8e-8a96-48f9-a742-b3bd25b475f4',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.373828'
+    ),
+    (
+        451,
+        'Saya biasanya suka mempertahankan keyakinan saya',
+        '5c9bf416-2a23-40e5-81ba-0b5a50ab6346',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.376435'
+    ),
+    (
+        452,
+        'Saya biasanya suka bekerja keras',
+        '5c9bf416-2a23-40e5-81ba-0b5a50ab6346',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.377683'
+    ),
+    (
+        453,
+        'Saya menyukai saran-saran dari orang-orang yang saya kagumi',
+        'da1e1437-7896-49da-a1c2-942893a95b2f',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.380180'
+    ),
+    (
+        454,
+        'Saya suka bertanggung jawab terhadap orang lain',
+        'da1e1437-7896-49da-a1c2-942893a95b2f',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.381412'
+    ),
+    (
+        455,
+        'Saya membiarkan orang lain mempengaruhi diri saya secara kuat',
+        '9ef9b5df-f54a-4a61-ac0d-436719ac3acc',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.383877'
+    ),
+    (
+        456,
+        'Saya suka mendapat banyak perhatian',
+        '9ef9b5df-f54a-4a61-ac0d-436719ac3acc',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.385085'
+    ),
+    (
+        457,
+        'Saya biasanya bekerja keras sekali',
+        '8c74e7a5-489b-4769-a276-93e5d8e81584',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.389309'
+    ),
+    (
+        458,
+        'Saya biasanya bekerja cepat',
+        '8c74e7a5-489b-4769-a276-93e5d8e81584',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.390623'
+    ),
+    (
+        459,
+        'Apabila saya berbicara, kelompok menyimak',
+        '8dfeb42b-d5fb-4256-b637-2a41f29f0ef8',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.393328'
+    ),
+    (
+        460,
+        'Saya terampil menggunakan peralatan',
+        '8dfeb42b-d5fb-4256-b637-2a41f29f0ef8',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.394568'
+    ),
+    (
+        461,
+        'Saya lambat dalam berteman',
+        'f443a37a-9f5f-4e76-8a0d-5e4b0d6e63d7',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.397187'
+    ),
+    (
+        462,
+        'Saya lambat dalam mengambil keputusan',
+        'f443a37a-9f5f-4e76-8a0d-5e4b0d6e63d7',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.398370'
+    ),
+    (
+        463,
+        'Saya biasanya makan dengan cepat',
+        '0bacdeed-d735-4f41-ac3e-ce3e9c2c358d',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.400810'
+    ),
+    (
+        464,
+        'Saya senang membaca',
+        '0bacdeed-d735-4f41-ac3e-ce3e9c2c358d',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.402020'
+    ),
+    (
+        465,
+        'Saya menyukai pekerjaan yang membuat saya banyak bergerak',
+        '568bc289-bd0b-45c4-9abc-711f863855eb',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.404581'
+    ),
+    (
+        466,
+        'Saya menyukai pekerjaan yang harus saya kerjakan secara hati-hati',
+        '568bc289-bd0b-45c4-9abc-711f863855eb',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.405788'
+    ),
+    (
+        467,
+        'Saya berteman dengan sebanyak mungkin orang',
+        '4ad6f6dc-ef4f-499d-aa3d-402822906ec3',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.408213'
+    ),
+    (
+        468,
+        'Saya dapat menemukan  sesuatu yang telah saya sisihkan',
+        '4ad6f6dc-ef4f-499d-aa3d-402822906ec3',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.409508'
+    ),
+    (
+        469,
+        'Saya merencana jauh di muka',
+        '264a5c45-6166-4468-acc8-dbb31bf818da',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.411986'
+    ),
+    (
+        470,
+        'Saya selalu menyenangkan',
+        '264a5c45-6166-4468-acc8-dbb31bf818da',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.413231'
+    ),
+    (
+        471,
+        'Saya sangat bangga akan nama baik saya',
+        '67486426-8af8-4a2f-9ddf-adcf1996a2f1',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.415759'
+    ),
+    (
+        472,
+        'Saya tetap menangani suatu permasalahan sampai terpecahkan',
+        '67486426-8af8-4a2f-9ddf-adcf1996a2f1',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.417165'
+    ),
+    (
+        473,
+        'Saya suka  menyenangkan orang-orang yang saya kagumi',
+        'e9015636-7999-4855-9b81-5a2388b5102b',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.419966'
+    ),
+    (
+        474,
+        'Saya ingin berhasil',
+        'e9015636-7999-4855-9b81-5a2388b5102b',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.421361'
+    ),
+    (
+        475,
+        'Saya suka orang-orang lain membuat keputusan-keputusan untuk kelompok',
+        '2edd65d8-df80-464d-9b1a-4beb2cd1cb21',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.424041'
+    ),
+    (
+        476,
+        'Saya suka membuat keputusan-keputusan untuk kelompok',
+        '2edd65d8-df80-464d-9b1a-4beb2cd1cb21',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.425275'
+    ),
+    (
+        477,
+        'Saya selalu berusaha sangat keras',
+        '2afcf56b-f2b5-42c6-bf27-28294abc3c5e',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.429023'
+    ),
+    (
+        478,
+        'Saya membuat keputusan secara mudah dan cepat',
+        '2afcf56b-f2b5-42c6-bf27-28294abc3c5e',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.430360'
+    ),
+    (
+        479,
+        'Kelompok biasanya melaksanakan keinginan saya',
+        'f677e345-a26a-4060-82db-5405adc102db',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.432965'
+    ),
+    (
+        480,
+        'Saya biasa tergesa-gesa',
+        'f677e345-a26a-4060-82db-5405adc102db',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.434169'
+    ),
+    (
+        481,
+        'Saya sering merasa lelah',
+        '0546ed03-945a-461e-8088-b83c0f96d6b9',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.436738'
+    ),
+    (
+        482,
+        'Saya lambat dalam membuat keputusan',
+        '0546ed03-945a-461e-8088-b83c0f96d6b9',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.437991'
+    ),
+    (
+        483,
+        'saya bekerja cepat',
+        'e4abcef2-9c34-4614-94e9-d84dca76d6ce',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.440494'
+    ),
+    (
+        484,
+        'Saya mudah berteman',
+        'e4abcef2-9c34-4614-94e9-d84dca76d6ce',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.441517'
+    ),
+    (
+        485,
+        'Saya biasanya bersemangat atau bergairah',
+        'f27d384c-c78a-4171-8ef6-b89c968325b6',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.445476'
+    ),
+    (
+        486,
+        'Saya menggunakan banyak waktu untuk berpikir',
+        'f27d384c-c78a-4171-8ef6-b89c968325b6',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.446803'
+    ),
+    (
+        487,
+        'Saya sangat ramah terhadap orang lain',
+        '141e8e75-20be-4372-a889-a6c14b1f143d',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.449618'
+    ),
+    (
+        488,
+        'Saya menyukai pekerjaan yang menuntut ketelitian',
+        '141e8e75-20be-4372-a889-a6c14b1f143d',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.451141'
+    ),
+    (
+        489,
+        'Saya banyak berpikir dan merencana',
+        '7e57f0f2-b38d-4ff8-a738-e7e4239d8a56',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.453877'
+    ),
+    (
+        490,
+        'Saya menyimpan segala sesuatu pada tempatnya',
+        '7e57f0f2-b38d-4ff8-a738-e7e4239d8a56',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.455196'
+    ),
+    (
+        491,
+        'Saya menyukai pekerjaan yang menuntut hal-hal yang memadai',
+        '6725dff0-63a5-4f2b-bb9f-85ec7b2a5c75',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.458058'
+    ),
+    (
+        492,
+        'Saya tidak cepat marah',
+        '6725dff0-63a5-4f2b-bb9f-85ec7b2a5c75',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.459306'
+    ),
+    (
+        493,
+        'Saya suka mengikuti orang-orang yang saya kagumi',
+        '682196f0-0c57-4ac4-891e-4b8709ef78b7',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.461885'
+    ),
+    (
+        494,
+        'Saya selalu menyelesaikan pekerjaan yang telah saya mulai',
+        '682196f0-0c57-4ac4-891e-4b8709ef78b7',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.463145'
+    ),
+    (
+        495,
+        'Saya menyukai petunjuk-petunjuk yang jelas',
+        'a8f9e096-c86b-405f-864a-b4eac72d3b66',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.465870'
+    ),
+    (
+        496,
+        'Saya suka bekerja keras',
+        'a8f9e096-c86b-405f-864a-b4eac72d3b66',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.467218'
+    ),
+    (
+        497,
+        'Saya mengejar hal-hal yang menjadi keinginan saya',
+        'e5a5be3b-d5dd-4598-8438-dd88829003ac',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.471272'
+    ),
+    (
+        498,
+        'Saya seorang pemimpin yang baik',
+        'e5a5be3b-d5dd-4598-8438-dd88829003ac',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.472664'
+    ),
+    (
+        499,
+        'Saya membuat orang lain bekerja keras',
+        '1d8cc0cb-9434-4f44-945d-b17bfb1b7690',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.475260'
+    ),
+    (
+        500,
+        'Saya suka bersenang-senang',
+        '1d8cc0cb-9434-4f44-945d-b17bfb1b7690',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.477269'
+    ),
+    (
+        501,
+        'Saya membuat keputusan dengan cepat',
+        '77059206-9cfa-4a00-a9fe-5a0e0e917f3d',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.480409'
+    ),
+    (
+        502,
+        'Saya berbicara cepat',
+        '77059206-9cfa-4a00-a9fe-5a0e0e917f3d',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.481734'
+    ),
+    (
+        503,
+        'Saya biasanya bekerja secara tergesa-gesa',
+        '48bf747b-c4db-4458-ba9f-3b97fbbac1f1',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.484964'
+    ),
+    (
+        504,
+        'Saya berolahraga secara teratur',
+        '48bf747b-c4db-4458-ba9f-3b97fbbac1f1',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.486697'
+    ),
+    (
+        505,
+        'Saya tidak suka betemu orang-orang lain',
+        '12ca872d-0688-4cd5-b56e-29cf4e0839f8',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.489388'
+    ),
+    (
+        506,
+        'Saya cepat lelah',
+        '12ca872d-0688-4cd5-b56e-29cf4e0839f8',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.490914'
+    ),
+    (
+        507,
+        'Saya berteman dengan banyak orang sekali',
+        '601ec6ba-3961-461b-af5d-6a8f06a28f25',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.494012'
+    ),
+    (
+        508,
+        'Saya menggunakan banyak waktu untuk berpikir',
+        '601ec6ba-3961-461b-af5d-6a8f06a28f25',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.495713'
+    ),
+    (
+        509,
+        'Saya suka bekerja dengan teori',
+        '717088f1-361b-4636-b950-fd6981ae5e24',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.498759'
+    ),
+    (
+        510,
+        'Saya suka melaksanakan pekerjaan detail',
+        '717088f1-361b-4636-b950-fd6981ae5e24',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.500025'
+    ),
+    (
+        511,
+        'Saya suka melaksanakan pekerjaan detail',
+        'bd46d1f1-31d3-4fe0-8d9d-97184932341a',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.504613'
+    ),
+    (
+        512,
+        'Saya suka mengatur pekerjaan saya',
+        'bd46d1f1-31d3-4fe0-8d9d-97184932341a',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.506072'
+    ),
+    (
+        513,
+        'Saya meletakan segala sesuatu pada tempatnya',
+        'd94df160-9f88-4847-a3ef-ba563c9bb56f',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.509566'
+    ),
+    (
+        514,
+        'Saya selalu menyenangkan',
+        'd94df160-9f88-4847-a3ef-ba563c9bb56f',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.511291'
+    ),
+    (
+        515,
+        'Saya senang diberitahu hal-hal yang harus saya kerjakan',
+        '020d058b-b426-449d-8560-994e65d58d67',
+        1,
+        NULL,
+        '2026-11-24 02:56:15.514802'
+    ),
+    (
+        516,
+        'Saya harus menyelesaikan apa yang telah saya mulai',
+        '020d058b-b426-449d-8560-994e65d58d67',
+        0,
+        NULL,
+        '2026-11-24 02:56:15.516519'
+    );
+/*!40000 ALTER TABLE `questionchoices` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `questions`
+--
+
+DROP TABLE IF EXISTS `questions`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `questions` (
+    `id` uuid NOT NULL DEFAULT uuid(),
+    `noSoal` int(11) DEFAULT NULL,
+    `noSoalOverall` int(11) DEFAULT NULL,
+    `questionText` varchar(255) DEFAULT NULL,
+    `questionType` enum(
+        'choice',
+        'essay',
+        'multi-choice'
+    ) DEFAULT NULL,
+    `sectionId` uuid DEFAULT NULL,
+    `imagePath` longtext DEFAULT NULL,
+    `questionInstructions` text DEFAULT NULL,
+    `created_at` timestamp(6) NOT NULL DEFAULT current_timestamp(6),
+    PRIMARY KEY (`id`),
+    KEY `FK_questionSection` (`sectionId`),
+    CONSTRAINT `FK_questionSection` FOREIGN KEY (`sectionId`) REFERENCES `sections` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `questions`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `questions` WRITE;
+/*!40000 ALTER TABLE `questions` DISABLE KEYS */
+;
+INSERT INTO
+    `questions`
+VALUES (
+        '4cd18617-f652-456a-9bec-01e3669b17e4',
+        7,
+        28,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.248261'
+    ),
+    (
+        'bd1be57a-0446-4f89-9c44-024f61035986',
+        13,
+        48,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/soal-8.png',
+        NULL,
+        '2026-11-24 02:56:08.229829'
+    ),
+    (
+        '8793184d-d53e-429f-93a4-04ff268ede44',
+        12,
+        30,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/soal-6.png',
+        NULL,
+        '2026-11-24 02:56:08.058202'
+    ),
+    (
+        'd86deb54-31ae-4aa4-b7c1-07b49606d28c',
+        7,
+        48,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.330082'
+    ),
+    (
+        '21ac4bfe-6f3c-46f3-855d-0921faf4e209',
+        8,
+        9,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.165491'
+    ),
+    (
+        '72dfeea6-1514-4388-9f43-09a08283eeb0',
+        13,
+        31,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/soal-7.png',
+        NULL,
+        '2026-11-24 02:56:08.066122'
+    ),
+    (
+        '5c9bf416-2a23-40e5-81ba-0b5a50ab6346',
+        8,
+        59,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.375134'
+    ),
+    (
+        '1dee3aee-ade4-4d01-89d5-0d5b6aea4c09',
+        10,
+        28,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/soal-4.png',
+        NULL,
+        '2026-11-24 02:56:08.042032'
+    ),
+    (
+        'a6340214-bba1-450e-bb10-0d6a839aaad3',
+        12,
+        47,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/soal-7.png',
+        NULL,
+        '2026-11-24 02:56:08.220494'
+    ),
+    (
+        '9780842d-89e4-4e50-8c09-0ef148d89ae8',
+        8,
+        59,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/soal-3.png',
+        NULL,
+        '2026-11-24 02:56:08.318145'
+    ),
+    (
+        '8dc9bfa6-6176-4e90-8f58-1382bf017a19',
+        2,
+        20,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/soal-2.png',
+        NULL,
+        '2026-11-24 02:56:07.967799'
+    ),
+    (
+        '9768ccab-c374-483e-87ed-1830a5d06e94',
+        4,
+        55,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/soal-4.png',
+        NULL,
+        '2026-11-24 02:56:08.287986'
+    ),
+    (
+        '23a41366-c6b3-4549-b05e-18cabeb6e187',
+        9,
+        27,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/soal-3.png',
+        NULL,
+        '2026-11-24 02:56:08.026145'
+    ),
+    (
+        'a5401d3a-10c1-4bb3-82cc-1c79d14a7d07',
+        1,
+        33,
+        'Pilih 1 opsi',
+        'choice',
+        '9322c094-569c-46b0-9026-fb10049cd6ac',
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/soal-1.png',
+        'Pada bagian ini, Anda akan melihat satu kotak besar dengan kotak-kotak lebih kecil didalamnya. Anggap kotak besar tersebut sebagai kain yang berpola atau bermotif. Tugas Anda untuk memilih satu kotak dari keenam kotak disebelah kanan yang memiliki pola yang sama dengan kotak besar. Untuk soal ini jawaban yang benar adalah pilihan B.',
+        '2026-11-24 02:56:08.083332'
+    ),
+    (
+        '574d0b24-fe37-4dd7-88a7-250957e57e65',
+        11,
+        46,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/soal-6.png',
+        NULL,
+        '2026-11-24 02:56:08.209163'
+    ),
+    (
+        '2afcf56b-f2b5-42c6-bf27-28294abc3c5e',
+        1,
+        72,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.427730'
+    ),
+    (
+        '413dd4a9-d4b7-496b-b82c-28e08708f4f7',
+        6,
+        27,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.244481'
+    ),
+    (
+        '12ca872d-0688-4cd5-b56e-29cf4e0839f8',
+        5,
+        86,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.487977'
+    ),
+    (
+        '8dfeb42b-d5fb-4256-b637-2a41f29f0ef8',
+        2,
+        63,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.392018'
+    ),
+    (
+        '1aff3ad3-c255-4046-a01f-2c602018c924',
+        2,
+        34,
+        'Pilih 1 opsi',
+        'choice',
+        '9322c094-569c-46b0-9026-fb10049cd6ac',
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/soal-2.png',
+        'Pada bagian ini, Anda akan melihat satu kotak besar dengan kotak-kotak lebih kecil didalamnya. Anggap kotak besar tersebut sebagai kain yang berpola atau bermotif. Tugas Anda untuk memilih satu kotak dari keenam kotak disebelah kanan yang memiliki pola yang sama dengan kotak besar. Untuk soal ini jawaban yang benar adalah pilihan C.',
+        '2026-11-24 02:56:08.092446'
+    ),
+    (
+        '175497b4-524e-4641-b7b5-2d194ada8837',
+        10,
+        11,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.174611'
+    ),
+    (
+        'dbc92e57-8400-4e97-9df3-2fef95d51ebc',
+        6,
+        57,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.367270'
+    ),
+    (
+        'e4d4a047-b135-4ad2-956c-311a5404403a',
+        1,
+        42,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.306745'
+    ),
+    (
+        'fce38dad-6efa-4e5c-a98c-32d36cc6646c',
+        10,
+        51,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.342705'
+    ),
+    (
+        '37938d15-fd4e-43d1-8f9d-32d76db0c277',
+        4,
+        35,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.278352'
+    ),
+    (
+        '0b01e497-6692-4d4e-a86f-374715a4c975',
+        1,
+        4,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/2/soal-1.png',
+        NULL,
+        '2026-11-24 02:56:07.816496'
+    ),
+    (
+        'c59fefb8-f478-4c03-b134-390eb01d5206',
+        3,
+        35,
+        'Pilih 1 opsi',
+        'choice',
+        '9322c094-569c-46b0-9026-fb10049cd6ac',
+        'psikotes.persada.id/uploads/soal-CIFT/8-page/soal-3.png',
+        'Pada bagian ini, Anda akan melihat satu kotak besar dengan kotak-kotak lebih kecil didalamnya. Anggap kotak besar tersebut sebagai kain yang berpola atau bermotif. Tugas Anda untuk memilih satu kotak dari keenam kotak disebelah kanan yang memiliki pola yang sama dengan kotak besar. Untuk soal ini jawaban yang benar adalah pilihan F.',
+        '2026-11-24 02:56:08.102552'
+    ),
+    (
+        '48bf747b-c4db-4458-ba9f-3b97fbbac1f1',
+        4,
+        85,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.483485'
+    ),
+    (
+        '5f5b8776-3855-4bdf-bb9c-3cf275be5bbd',
+        5,
+        56,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.363455'
+    ),
+    (
+        '4d398503-20f9-4203-995b-3da5df1d6710',
+        3,
+        14,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.188224'
+    ),
+    (
+        'cb1144be-aa05-4ba1-9f62-3e67766c15a7',
+        5,
+        56,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/soal-5.png',
+        NULL,
+        '2026-11-24 02:56:08.295282'
+    ),
+    (
+        '4ad6f6dc-ef4f-499d-aa3d-402822906ec3',
+        6,
+        67,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.406980'
+    ),
+    (
+        'aff42bfc-2ace-489f-a0f1-422e4ff9b4c9',
+        1,
+        32,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.265408'
+    ),
+    (
+        'e25e9adb-7da1-414e-9806-43632eac08ad',
+        1,
+        52,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/soal-1.png',
+        NULL,
+        '2026-11-24 02:56:08.264171'
+    ),
+    (
+        '9ef9b5df-f54a-4a61-ac0d-436719ac3acc',
+        10,
+        61,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.382663'
+    ),
+    (
+        '1f6d793d-545f-4851-a06e-48a53e37de14',
+        6,
+        7,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.151346'
+    ),
+    (
+        '682196f0-0c57-4ac4-891e-4b8709ef78b7',
+        9,
+        80,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.460570'
+    ),
+    (
+        '2edd65d8-df80-464d-9b1a-4beb2cd1cb21',
+        10,
+        71,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.422654'
+    ),
+    (
+        '1ef32220-91a4-405c-bef8-4d58925c2442',
+        7,
+        58,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/soal-2.png',
+        NULL,
+        '2026-11-24 02:56:08.310623'
+    ),
+    (
+        'dd5e121e-c281-4484-bacd-4fecd112cf47',
+        6,
+        24,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/soal-6.png',
+        NULL,
+        '2026-11-24 02:56:08.000784'
+    ),
+    (
+        '1d0071d8-a359-432c-8ffa-50e7abcba97f',
+        6,
+        57,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/soal-1.png',
+        NULL,
+        '2026-11-24 02:56:08.303022'
+    ),
+    (
+        'f4451d25-5014-4ebf-8879-5394a2140c45',
+        3,
+        3,
+        'Pilih 1 opsi',
+        'choice',
+        'e0ed7155-15e9-4745-a72b-049f776cbc00',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/2-soal.png',
+        'Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor ini, gambar yang benar adalah pilihan E. Silhakn Anda klik pada huruf E.',
+        '2026-11-24 02:56:07.807121'
+    ),
+    (
+        'f677e345-a26a-4060-82db-5405adc102db',
+        2,
+        73,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.431723'
+    ),
+    (
+        '68004f48-7452-4d6a-8689-558b5b45dbed',
+        8,
+        49,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.334883'
+    ),
+    (
+        '990966b0-024f-4739-b12a-568ab32b2c63',
+        9,
+        50,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.338792'
+    ),
+    (
+        '77059206-9cfa-4a00-a9fe-5a0e0e917f3d',
+        3,
+        84,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.479017'
+    ),
+    (
+        'e9015636-7999-4855-9b81-5a2388b5102b',
+        9,
+        70,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.418541'
+    ),
+    (
+        'c6e40d65-818b-4baf-bb93-5affabb5309b',
+        13,
+        16,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/soal4.png',
+        NULL,
+        '2026-11-24 02:56:07.932430'
+    ),
+    (
+        'f443a37a-9f5f-4e76-8a0d-5e4b0d6e63d7',
+        3,
+        64,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.395840'
+    ),
+    (
+        '0e0daea5-8241-4433-b0d3-5e639ab2439d',
+        9,
+        44,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/soal-4.png',
+        NULL,
+        '2026-11-24 02:56:08.190977'
+    ),
+    (
+        'c263a49d-cd2e-4ebd-a903-5fcec4f2633b',
+        4,
+        39,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/soal-4.png',
+        NULL,
+        '2026-11-24 02:56:08.140477'
+    ),
+    (
+        '09a63ead-2025-499e-8ba6-62bbf989dd38',
+        4,
+        22,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/soal-4.png',
+        NULL,
+        '2026-11-24 02:56:07.985774'
+    ),
+    (
+        '88813284-ea34-47c6-a51b-68dc43615636',
+        2,
+        50,
+        'Pilih 1 opsi',
+        'choice',
+        '9aab4905-f0db-4cbf-995b-cd105e0cb37d',
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/soal-2.png',
+        'Pada soal kedua, posisi titik berada dalam area dua buah segitiga yang berpotongan. Maka jawaban yang benar adalah D, karena posisi titik masih bisa ditempatkan dalam 2 buah segitiga.',
+        '2026-11-24 02:56:08.247562'
+    ),
+    (
+        '2fb38c1c-20e3-40a1-a53a-6988d5dd13e4',
+        4,
+        5,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.142113'
+    ),
+    (
+        '5df5c846-9bfc-49a6-82a2-6a8456208be8',
+        5,
+        8,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/soal-2.png',
+        NULL,
+        '2026-11-24 02:56:07.855714'
+    ),
+    (
+        '601ec6ba-3961-461b-af5d-6a8f06a28f25',
+        6,
+        87,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.492234'
+    ),
+    (
+        '52f5cf3a-59fb-4a03-81b0-6ba4d58799ad',
+        8,
+        26,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/soal-2.png',
+        NULL,
+        '2026-11-24 02:56:08.018028'
+    ),
+    (
+        '475116ba-3509-4132-a483-6d57e6cce112',
+        10,
+        61,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/soal-5.png',
+        NULL,
+        '2026-11-24 02:56:08.336035'
+    ),
+    (
+        'b7361cfc-ff36-4c17-ab90-6fcb30b1cafa',
+        3,
+        6,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/2/soal-3.png',
+        NULL,
+        '2026-11-24 02:56:07.836899'
+    ),
+    (
+        '568bc289-bd0b-45c4-9abc-711f863855eb',
+        5,
+        66,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.403309'
+    ),
+    (
+        '15158f4b-033d-457d-923b-728d54c160f3',
+        1,
+        2,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.129557'
+    ),
+    (
+        '03121b55-f5d8-4f24-8778-75a278618348',
+        6,
+        17,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.201276'
+    ),
+    (
+        '7acfa658-2781-4f5c-871a-7676111905db',
+        1,
+        49,
+        'Pilih 1 opsi',
+        'choice',
+        '9aab4905-f0db-4cbf-995b-cd105e0cb37d',
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/soal-1.png',
+        'Pada soal pertama, posisi titik berada dalam perpotongan bentuk persegi dan lingkaran. Maka jawaban yang benar adalah C karena posisi titik masih berada dalam perpotongan persegi dan lingkaran.',
+        '2026-11-24 02:56:08.240076'
+    ),
+    (
+        '861eb2d4-0a97-414e-bfe8-7832ada378f3',
+        11,
+        14,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/soal2.png',
+        NULL,
+        '2026-11-24 02:56:07.913651'
+    ),
+    (
+        '7b5438df-db26-4610-ba25-7dc4bcbfe131',
+        1,
+        52,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.347750'
+    ),
+    (
+        'cbe12f2c-1a3a-41fc-8a8c-7dc757eaf748',
+        3,
+        54,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.355160'
+    ),
+    (
+        '5d5c3dbe-5e62-4e43-bccd-7ed48a1ee705',
+        10,
+        13,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/soal1.png',
+        NULL,
+        '2026-11-24 02:56:07.904679'
+    ),
+    (
+        '8377e272-0e78-41d5-835a-82b3a5a3acd6',
+        2,
+        33,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.269404'
+    ),
+    (
+        'c1f49a79-4c0c-4faf-9f80-8339ac1ee186',
+        9,
+        10,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.169945'
+    ),
+    (
+        'b9731435-ecbf-4267-98eb-84beba45d329',
+        2,
+        43,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.310563'
+    ),
+    (
+        'd8b737b0-0c2e-410c-8055-8528d0b82027',
+        5,
+        6,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.145976'
+    ),
+    (
+        'e70bbb85-04a8-4153-b030-85bad279b90c',
+        1,
+        36,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/soal-1.png',
+        NULL,
+        '2026-11-24 02:56:08.113081'
+    ),
+    (
+        '6725dff0-63a5-4f2b-bb9f-85ec7b2a5c75',
+        8,
+        79,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.456633'
+    ),
+    (
+        '2af9e8e5-6295-40d4-a896-8618363d41d9',
+        7,
+        8,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.160368'
+    ),
+    (
+        'ecd01e62-7921-4fad-a185-867aa85dcd59',
+        10,
+        45,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/soal-5.png',
+        NULL,
+        '2026-11-24 02:56:08.199997'
+    ),
+    (
+        '0c364528-7fcb-466f-943f-8a5bedf26989',
+        7,
+        38,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.290413'
+    ),
+    (
+        '44865b78-e21c-4b5a-800b-8bd26c0fdcdb',
+        3,
+        34,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.273399'
+    ),
+    (
+        '3e94bdb9-0c2e-4434-ba2f-8d8d0dca0683',
+        1,
+        1,
+        'Pilih 1 opsi',
+        'choice',
+        'e0ed7155-15e9-4745-a72b-049f776cbc00',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/o-soal.png',
+        'Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor 1, gambar yang benar adalah pilihan C. Silhakn Anda klik pada huruf C',
+        '2026-11-24 02:56:07.785063'
+    ),
+    (
+        'd235fdf7-2553-4712-98c7-8dff988f8531',
+        2,
+        3,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.133745'
+    ),
+    (
+        '4d95ae24-a92e-4f93-a7c9-91939d63e532',
+        9,
+        20,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.213388'
+    ),
+    (
+        '2a9683d4-b5f2-4500-bab7-919d127e29e5',
+        14,
+        32,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/soal-8.png',
+        NULL,
+        '2026-11-24 02:56:08.074368'
+    ),
+    (
+        '2c05f884-566b-4d86-b7e4-92f85c48fc43',
+        2,
+        2,
+        'Pilih 1 opsi',
+        'choice',
+        'e0ed7155-15e9-4745-a72b-049f776cbc00',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/1-soal.png',
+        'Perhatikan kotak 1, 2, dan 3. Setiap kotak menunjukkan perubahan pola gambar. Kotak ke-4 masih kosong. Tugas Anda adalah menentukan gambar yang tepat untuk kotak ke-4 berdasarkan pola perubahan tersebut. Untuk soal nomor ini, gambar yang benar adalah pilihan E. Silhakn Anda klik pada huruf E.',
+        '2026-11-24 02:56:07.797829'
+    ),
+    (
+        '8c74e7a5-489b-4769-a276-93e5d8e81584',
+        1,
+        62,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.388083'
+    ),
+    (
+        'da1e1437-7896-49da-a1c2-942893a95b2f',
+        9,
+        60,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.378979'
+    ),
+    (
+        '232ff1c4-0988-4fcf-addf-94de45fa0ca8',
+        8,
+        29,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.252166'
+    ),
+    (
+        'bd46d1f1-31d3-4fe0-8d9d-97184932341a',
+        8,
+        89,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.501769'
+    ),
+    (
+        '82c70efd-a667-4ce3-9fab-97fd86b295c4',
+        3,
+        51,
+        'Pilih 1 opsi',
+        'choice',
+        '9aab4905-f0db-4cbf-995b-cd105e0cb37d',
+        'psikotes.persada.id/uploads/soal-CIFT/11-page/soal-3.png',
+        'Pada soal ketiga, posisi titik berada di atas garis lengkung dan berada dalam persegi panjang. Maka jawaban yang benar adalah B, karena titik masih dapat ditempatkan diatas garis lengkung dan didalam segiempat.',
+        '2026-11-24 02:56:08.255447'
+    ),
+    (
+        'dd921d95-e1bc-4a94-a646-98e0c7dd90cb',
+        4,
+        45,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.318589'
+    ),
+    (
+        '020d058b-b426-449d-8560-994e65d58d67',
+        10,
+        91,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.513081'
+    ),
+    (
+        '91c3c28d-e417-49a7-8d1a-999c89e9a0b7',
+        10,
+        41,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.301576'
+    ),
+    (
+        '390a2979-eb67-4f97-92a0-9d6d3558e61e',
+        10,
+        31,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.260185'
+    ),
+    (
+        'fa71f813-afce-4114-bc58-9e20cd350196',
+        5,
+        23,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/soal-5.png',
+        NULL,
+        '2026-11-24 02:56:07.993070'
+    ),
+    (
+        '3b36793a-0569-4ea4-af28-9eac08adcdf1',
+        7,
+        10,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/soal-4.png',
+        NULL,
+        '2026-11-24 02:56:07.876272'
+    ),
+    (
+        'cd1ead89-4232-4161-aaa7-a21cc0674483',
+        7,
+        42,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/soal-2.png',
+        NULL,
+        '2026-11-24 02:56:08.172663'
+    ),
+    (
+        '745d6575-556d-4b0a-a4fc-a2d502e1dbe6',
+        1,
+        1,
+        'Pilih yang paling menggambarkan anda. Ini hanya contoh soal dan tidak berpengaruh pada penilaian akhir',
+        'choice',
+        '97bdd24a-b99b-43cc-8076-f1e99f6e8095',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.123975'
+    ),
+    (
+        'b6446358-a61f-4c7c-8bee-a4a9051fe500',
+        5,
+        40,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/soal-5.png',
+        NULL,
+        '2026-11-24 02:56:08.149679'
+    ),
+    (
+        '3397f9f8-3f8d-4f06-b67f-a557c85d07f4',
+        6,
+        41,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/soal-1.png',
+        NULL,
+        '2026-11-24 02:56:08.162952'
+    ),
+    (
+        '141e8e75-20be-4372-a889-a6c14b1f143d',
+        6,
+        77,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.448114'
+    ),
+    (
+        'a569be2a-25c4-497f-9c87-ab284c527b30',
+        2,
+        53,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/soal-2.png',
+        NULL,
+        '2026-11-24 02:56:08.272755'
+    ),
+    (
+        'eeaf9733-7b1b-4bff-b782-abf7058f74b9',
+        7,
+        25,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/soal-1.png',
+        NULL,
+        '2026-11-24 02:56:08.009024'
+    ),
+    (
+        '98c705e9-8bcb-4cbc-a89e-ac72172ce948',
+        8,
+        19,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.209404'
+    ),
+    (
+        '67486426-8af8-4a2f-9ddf-adcf1996a2f1',
+        8,
+        69,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.414455'
+    ),
+    (
+        '16169f0f-ebe9-4329-b500-b0d000b1e37a',
+        8,
+        39,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.294054'
+    ),
+    (
+        '1d8cc0cb-9434-4f44-945d-b17bfb1b7690',
+        2,
+        83,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.474028'
+    ),
+    (
+        '318f948a-d718-4199-bfc4-b2b4b80fd0b9',
+        2,
+        53,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.351394'
+    ),
+    (
+        'b9de7384-d263-4f05-8e6b-b38c16c1089f',
+        2,
+        13,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.184121'
+    ),
+    (
+        'a1591d8e-8a96-48f9-a742-b3bd25b475f4',
+        7,
+        58,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.371152'
+    ),
+    (
+        'a8f9e096-c86b-405f-864a-b4eac72d3b66',
+        10,
+        81,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.464441'
+    ),
+    (
+        'd14d962e-2ca0-4e96-8a4e-b5635aabf8d1',
+        9,
+        60,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/Last-page/soal-4.png',
+        NULL,
+        '2026-11-24 02:56:08.327303'
+    ),
+    (
+        '3b8b9d82-4816-4ff0-aced-b7593fe2f719',
+        5,
+        16,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.197325'
+    ),
+    (
+        '0546ed03-945a-461e-8088-b83c0f96d6b9',
+        3,
+        74,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.435436'
+    ),
+    (
+        'f27d384c-c78a-4171-8ef6-b89c968325b6',
+        5,
+        76,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.444063'
+    ),
+    (
+        'd94df160-9f88-4847-a3ef-ba563c9bb56f',
+        9,
+        90,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.507978'
+    ),
+    (
+        'a3fc5098-5dfd-4ab3-9d3b-bb282a914e45',
+        3,
+        38,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/soal-3.png',
+        NULL,
+        '2026-11-24 02:56:08.131219'
+    ),
+    (
+        '4113413d-af82-4160-8fd2-c0146fc8bc7c',
+        3,
+        24,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.232999'
+    ),
+    (
+        'ddef0352-f8e4-4db5-b566-c396cdacedc1',
+        5,
+        46,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.322438'
+    ),
+    (
+        '30608680-443e-42a7-9b04-c4700632a83c',
+        3,
+        4,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.137843'
+    ),
+    (
+        '9c0152e1-17d1-4c71-9bef-c4b4022af1ce',
+        10,
+        21,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.217370'
+    ),
+    (
+        '42717d08-e6fd-42de-9a75-c4ca34c103e4',
+        8,
+        11,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/soal-5.png',
+        NULL,
+        '2026-11-24 02:56:07.885834'
+    ),
+    (
+        'b6a705fb-fb14-465f-9711-c804d7bf274d',
+        9,
+        12,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/soal-6.png',
+        NULL,
+        '2026-11-24 02:56:07.895423'
+    ),
+    (
+        '6744e0aa-12f8-470e-ae62-cac6fd6418be',
+        6,
+        37,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.286557'
+    ),
+    (
+        '0303cf3b-2558-447c-9674-cae5f8aeabb0',
+        1,
+        22,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.222740'
+    ),
+    (
+        'a31d8d37-a0bb-4fbf-afb4-cb44f0a64d3a',
+        2,
+        23,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.227651'
+    ),
+    (
+        '40d99f3f-9b14-4224-82ed-cbb4be3eb630',
+        9,
+        40,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.297758'
+    ),
+    (
+        '0bacdeed-d735-4f41-ac3e-ce3e9c2c358d',
+        4,
+        65,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.399566'
+    ),
+    (
+        'bea76c3b-b89e-40cd-a5b2-d1a1a3eb20f3',
+        2,
+        37,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/9-page/soal-2.png',
+        NULL,
+        '2026-11-24 02:56:08.122307'
+    ),
+    (
+        '30c66295-7513-4e51-a754-d2807cfb8fa3',
+        7,
+        18,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.205166'
+    ),
+    (
+        '543f788f-7c7a-4a13-8ebf-d358d9316fef',
+        2,
+        5,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/2/soal-2.png',
+        NULL,
+        '2026-11-24 02:56:07.826612'
+    ),
+    (
+        '0bc191b8-d1d7-4816-a354-d478be7cf1f2',
+        4,
+        7,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/soal-1.png',
+        NULL,
+        '2026-11-24 02:56:07.846183'
+    ),
+    (
+        '85f24317-b9b7-495b-89be-d572d60b5765',
+        9,
+        30,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.255998'
+    ),
+    (
+        'bc8558bd-f71b-4c37-ad2c-d5a3b47a17fa',
+        1,
+        17,
+        'Pilih 2 opsi',
+        'multi-choice',
+        '108c23b5-6641-43f8-92f0-4272019aeb2c',
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/soal-1.png',
+        'Pada bagian ini, saudara akan melihat 4 kotak dengan gambar-gambar, tanda atau bangun ruang didalamnya. Tugas Saudara untuk mencari dua kotak dengan gambar yang berbeda jika dibandingkan dengan ketiga kotak lainnya. Jadi pada bagian ini  Sdr diminta untuk memilih 2 jawaban pada setiap soalnya. Untuk soal ini jawaban yang benar adalah B dan D',
+        '2026-11-24 02:56:07.942619'
+    ),
+    (
+        '39966a2b-1c36-474c-b328-d71f8275eff7',
+        3,
+        54,
+        'Pilih 1 opsi',
+        'choice',
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        'psikotes.persada.id/uploads/soal-CIFT/12-page/soal-3.png',
+        NULL,
+        '2026-11-24 02:56:08.280568'
+    ),
+    (
+        'e4abcef2-9c34-4614-94e9-d84dca76d6ce',
+        4,
+        75,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.439215'
+    ),
+    (
+        '1ba56ddf-76c0-4298-995c-da341b11787f',
+        5,
+        26,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.240754'
+    ),
+    (
+        '264a5c45-6166-4468-acc8-dbb31bf818da',
+        7,
+        68,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.410751'
+    ),
+    (
+        'e5a5be3b-d5dd-4598-8438-dd88829003ac',
+        1,
+        82,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.470015'
+    ),
+    (
+        '0f636a8f-9538-4aa5-819c-de438c9a5108',
+        5,
+        36,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.282402'
+    ),
+    (
+        'f30414df-edf4-49b7-a9d2-de6992ccc8e7',
+        6,
+        47,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.326129'
+    ),
+    (
+        '22a72e08-8f5f-4d12-b327-deeb9296a99c',
+        6,
+        9,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/3-page/soal-3.png',
+        NULL,
+        '2026-11-24 02:56:07.865803'
+    ),
+    (
+        '8eb83ae1-68ab-4aef-87b2-e0395ae90c81',
+        8,
+        43,
+        'Pilih 1 opsi',
+        'choice',
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        'psikotes.persada.id/uploads/soal-CIFT/10-page/soal-3.png',
+        NULL,
+        '2026-11-24 02:56:08.181663'
+    ),
+    (
+        '8eadb9f3-7a73-46c8-b59f-e0b3e7a79d95',
+        12,
+        15,
+        'Pilih 1 opsi',
+        'choice',
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        'psikotes.persada.id/uploads/soal-CIFT/4-page/soal3.png',
+        NULL,
+        '2026-11-24 02:56:07.923189'
+    ),
+    (
+        'b5b40550-c7eb-4cb1-9632-e0d670adcb44',
+        4,
+        15,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.193217'
+    ),
+    (
+        '7e57f0f2-b38d-4ff8-a738-e7e4239d8a56',
+        7,
+        78,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.452596'
+    ),
+    (
+        '8291d939-56a2-41b9-84f9-e84f5faa1d06',
+        4,
+        55,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.359262'
+    ),
+    (
+        '3d2bc9b9-4470-4df6-bf0f-edda89827926',
+        1,
+        19,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/soal-1.png',
+        NULL,
+        '2026-11-24 02:56:07.959836'
+    ),
+    (
+        'cfe4ea11-5959-4608-8486-f199c297e19e',
+        4,
+        25,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.236949'
+    ),
+    (
+        'a7272bd6-c9d4-4c1b-825d-f5c94e859692',
+        11,
+        29,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/7-page/soal-5.png',
+        NULL,
+        '2026-11-24 02:56:08.050455'
+    ),
+    (
+        '4896247b-6ea6-48c9-a18b-f7e6e30ed177',
+        3,
+        44,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.314611'
+    ),
+    (
+        'eac8c2d4-6eb4-4329-b5ef-fce55abc3dad',
+        2,
+        18,
+        'Pilih 2 opsi',
+        'multi-choice',
+        '108c23b5-6641-43f8-92f0-4272019aeb2c',
+        'psikotes.persada.id/uploads/soal-CIFT/5-page/soal-2.png',
+        'Pada bagian ini, saudara akan melihat 4 kotak dengan gambar-gambar, tanda atau bangun ruang didalamnya. Tugas Saudara untuk mencari dua kotak dengan gambar yang berbeda jika dibandingkan dengan ketiga kotak lainnya. Jadi pada bagian ini  Sdr diminta untuk memilih 2 jawaban pada setiap soalnya. Untuk soal ini jawaban yang benar adalah C dan E',
+        '2026-11-24 02:56:07.950541'
+    ),
+    (
+        '717088f1-361b-4636-b950-fd6981ae5e24',
+        7,
+        88,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.497379'
+    ),
+    (
+        '83b8bbe0-ec10-4493-9dd3-fdf8651df2bd',
+        3,
+        21,
+        'Pilih 2 opsi',
+        'multi-choice',
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        'psikotes.persada.id/uploads/soal-CIFT/6-page/soal-3.png',
+        NULL,
+        '2026-11-24 02:56:07.977040'
+    ),
+    (
+        '40d8f032-632b-490f-b9ab-ff2152fa5133',
+        1,
+        12,
+        'Pilih yang paling menggambarkan anda',
+        'choice',
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        'psikotes.persada.id/uploads/soal-CIFT/1-page/soal-blank.png',
+        NULL,
+        '2026-11-24 02:56:15.180320'
+    );
+/*!40000 ALTER TABLE `questions` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `results`
+--
+
+DROP TABLE IF EXISTS `results`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `results` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `takerId` int(11) NOT NULL,
+    `surveyId` int(11) NOT NULL,
+    `results` longtext NOT NULL,
+    `timeToFinish` int(11) DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_resultsUser` (`takerId`),
+    KEY `FK_resultsSurvey` (`surveyId`),
+    CONSTRAINT `FK_resultsSurvey` FOREIGN KEY (`surveyId`) REFERENCES `surveys` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `FK_resultsUser` FOREIGN KEY (`takerId`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `results`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `results` WRITE;
+/*!40000 ALTER TABLE `results` DISABLE KEYS */
+;
+/*!40000 ALTER TABLE `results` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `reviews`
+--
+
+DROP TABLE IF EXISTS `reviews`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `reviews` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `resultId` int(11) NOT NULL,
+    `testDate` date DEFAULT NULL,
+    `jumlahBenar` int(11) DEFAULT NULL,
+    `description` varchar(255) DEFAULT NULL,
+    `IQscore` int(11) DEFAULT NULL,
+    `scale` int(11) DEFAULT NULL,
+    `keterangan` enum(
+        'Disarankan',
+        'Dipertimbangkan',
+        'Tidak disarankan'
+    ) DEFAULT NULL,
+    `timeToFinish` int(11) DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_reviewResult` (`resultId`),
+    CONSTRAINT `FK_reviewResult` FOREIGN KEY (`resultId`) REFERENCES `results` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `reviews`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `reviews` WRITE;
+/*!40000 ALTER TABLE `reviews` DISABLE KEYS */
+;
+/*!40000 ALTER TABLE `reviews` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `sections`
+--
+
+DROP TABLE IF EXISTS `sections`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `sections` (
+    `id` uuid NOT NULL DEFAULT uuid(),
+    `time` int(11) DEFAULT NULL,
+    `stage` varchar(255) DEFAULT NULL,
+    `surveyId` int(11) DEFAULT NULL,
+    `created_at` timestamp(6) NOT NULL DEFAULT current_timestamp(6),
+    PRIMARY KEY (`id`),
+    KEY `FK_sectionSurvey` (`surveyId`),
+    CONSTRAINT `FK_sectionSurvey` FOREIGN KEY (`surveyId`) REFERENCES `surveys` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `sections`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `sections` WRITE;
+/*!40000 ALTER TABLE `sections` DISABLE KEYS */
+;
+INSERT INTO
+    `sections`
+VALUES (
+        'ab837903-9c78-4319-b2cb-02309140abf8',
+        240,
+        'quiz',
+        1,
+        '2026-11-24 02:56:07.958501'
+    ),
+    (
+        'e0ed7155-15e9-4745-a72b-049f776cbc00',
+        300,
+        'instruction',
+        1,
+        '2026-11-24 02:56:07.783204'
+    ),
+    (
+        'bd133f3b-aa78-45ac-a951-0c7ce525efe6',
+        200,
+        'quiz',
+        2,
+        '2026-11-24 02:56:15.178983'
+    ),
+    (
+        '31308b0e-fafc-43b6-ba69-3cdf5d8c5ddf',
+        200,
+        'quiz',
+        2,
+        '2026-11-24 02:56:15.386244'
+    ),
+    (
+        '885a322e-b665-43f2-bfa1-3e0144ba8ee4',
+        200,
+        'quiz',
+        2,
+        '2026-11-24 02:56:15.264136'
+    ),
+    (
+        '108c23b5-6641-43f8-92f0-4272019aeb2c',
+        NULL,
+        'instruction',
+        1,
+        '2026-11-24 02:56:07.941324'
+    ),
+    (
+        '00993fe0-bd49-4acf-9315-43a373d27984',
+        180,
+        'quiz',
+        1,
+        '2026-11-24 02:56:08.111812'
+    ),
+    (
+        '7ed75a25-b340-4a66-a6c5-50cc0f9927a8',
+        200,
+        'quiz',
+        2,
+        '2026-11-24 02:56:15.128129'
+    ),
+    (
+        '2825c69f-db50-4940-8da9-6326806ed53d',
+        200,
+        'quiz',
+        2,
+        '2026-11-24 02:56:15.468645'
+    ),
+    (
+        'aec851c9-7d8b-4c6d-a8f5-81a2a322a804',
+        180,
+        'quiz',
+        1,
+        '2026-11-24 02:56:07.815213'
+    ),
+    (
+        '2011cc64-72a7-48d5-bf09-9809437428ec',
+        150,
+        'quiz',
+        1,
+        '2026-11-24 02:56:08.262925'
+    ),
+    (
+        '9aab4905-f0db-4cbf-995b-cd105e0cb37d',
+        NULL,
+        'instruction',
+        1,
+        '2026-11-24 02:56:08.238732'
+    ),
+    (
+        '5e0545db-1335-4c38-8dea-cf948122eb7f',
+        200,
+        'quiz',
+        2,
+        '2026-11-24 02:56:15.426480'
+    ),
+    (
+        '00009180-f0fe-497e-ba84-d71aa30fc55d',
+        200,
+        'quiz',
+        2,
+        '2026-11-24 02:56:15.305392'
+    ),
+    (
+        '631ccefc-a2ac-4250-9ea7-dc7407a2a147',
+        200,
+        'quiz',
+        2,
+        '2026-11-24 02:56:15.221339'
+    ),
+    (
+        'a6f7398d-9979-468c-a16a-df276532e84c',
+        200,
+        'quiz',
+        2,
+        '2026-11-24 02:56:15.346440'
+    ),
+    (
+        '97bdd24a-b99b-43cc-8076-f1e99f6e8095',
+        300,
+        'instruction',
+        2,
+        '2026-11-24 02:56:15.122460'
+    ),
+    (
+        '9322c094-569c-46b0-9026-fb10049cd6ac',
+        NULL,
+        'instruction',
+        1,
+        '2026-11-24 02:56:08.082002'
+    );
+/*!40000 ALTER TABLE `sections` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `surveys`
+--
+
+DROP TABLE IF EXISTS `surveys`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `surveys` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `title` varchar(255) DEFAULT NULL,
+    `description` text DEFAULT NULL,
+    `startDate` date DEFAULT NULL,
+    `endDate` date DEFAULT NULL,
+    PRIMARY KEY (`id`)
+) ENGINE = InnoDB AUTO_INCREMENT = 3 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Dumping data for table `surveys`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `surveys` WRITE;
+/*!40000 ALTER TABLE `surveys` DISABLE KEYS */
+;
+INSERT INTO
+    `surveys`
+VALUES (
+        1,
+        'CIFT',
+        'ACAB',
+        '2024-01-01',
+        '2024-12-31'
+    ),
+    (
+        2,
+        'PAPI KOSTICK',
+        'ACAB',
+        '2024-01-01',
+        '2024-12-31'
+    );
+/*!40000 ALTER TABLE `surveys` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Table structure for table `users`
+--
+
+DROP TABLE IF EXISTS `users`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */
+;
+/*!40101 SET character_set_client = utf8mb4 */
+;
+CREATE TABLE `users` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `name` varchar(255) DEFAULT NULL,
+    `email` varchar(255) DEFAULT NULL,
+    `password` varchar(255) DEFAULT NULL,
+    `jenisKelamin` enum('Laki-laki', 'Perempuan') DEFAULT NULL,
+    `education` varchar(255) DEFAULT NULL,
+    `clientId` int(11) DEFAULT NULL,
+    `positionId` int(11) DEFAULT NULL,
+    `DoB` date DEFAULT NULL,
+    `PoB` varchar(255) DEFAULT NULL,
+    `role` enum(
+        'admin',
+        'super_admin',
+        'user'
+    ) DEFAULT NULL,
+    `status` enum('unverified', 'verified') DEFAULT NULL,
+    `profileImage` varchar(255) DEFAULT NULL,
+    `verificationImage` longtext DEFAULT NULL,
+    `violations` int(11) DEFAULT 0,
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `email` (`email`),
+    KEY `FK_userPosition` (`positionId`),
+    KEY `FK_positionClient` (`clientId`),
+    CONSTRAINT `FK_positionClient` FOREIGN KEY (`clientId`) REFERENCES `clientpersada` (`id`) ON DELETE SET NULL,
+    CONSTRAINT `FK_userPosition` FOREIGN KEY (`positionId`) REFERENCES `positionrules` (`id`) ON DELETE SET NULL
+) ENGINE = InnoDB AUTO_INCREMENT = 3 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+/*!40101 SET character_set_client = @saved_cs_client */
+;
+
+--
+-- Table structure for table `accountInvitations`
+--
+
+DROP TABLE IF EXISTS `accountInvitations`;
+
+SET @saved_cs_client = @@character_set_client;
+
+SET character_set_client = utf8mb4;
+
+CREATE TABLE `accountInvitations` (
+    `id` int(11) NOT NULL AUTO_INCREMENT,
+    `userId` int(11) DEFAULT NULL,
+    `tokenHash` varchar(255) DEFAULT NULL,
+    `expiresAt` datetime DEFAULT NULL,
+    `usedAt` datetime DEFAULT NULL,
+    `createdAt` datetime DEFAULT NULL,
+    PRIMARY KEY (`id`),
+    KEY `FK_invitationUser` (`userId`),
+    CONSTRAINT `FK_invitationUser` FOREIGN KEY (`userId`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE = InnoDB AUTO_INCREMENT = 5 DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+SET character_set_client = @saved_cs_client;
+
+--
+-- Dumping data for table `accountInvitations`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `accountInvitations` WRITE;
+
+ALTER TABLE `accountInvitations` DISABLE KEYS;
+
+ALTER TABLE `accountInvitations` ENABLE KEYS;
+
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+
+--
+-- Dumping data for table `users`
+--
+
+SET @OLD_AUTOCOMMIT = @@AUTOCOMMIT, @@AUTOCOMMIT = 0;
+
+LOCK TABLES `users` WRITE;
+/*!40000 ALTER TABLE `users` DISABLE KEYS */
+;
+INSERT INTO
+    `users`
+VALUES (
+        1,
+        'test',
+        'test@gmail.com',
+        '$2b$10$c/cvWp56lc0CvwSA4ey8h.WkzILaw29WyKAxVchFgb2YqEjAbe2Xi',
+        'Laki-laki',
+        'S1',
+        NULL,
+        NULL,
+        '2013-02-12',
+        'Jakarta',
+        'super_admin',
+        'verified',
+        '',
+        NULL,
+        0
+    ),
+    (
+        2,
+        'testadmin',
+        'admin@gmail.com',
+        '$2b$10$c/cvWp56lc0CvwSA4ey8h.WkzILaw29WyKAxVchFgb2YqEjAbe2Xi',
+        'Perempuan',
+        'S2',
+        NULL,
+        NULL,
+        '2013-02-12',
+        'Jakarta',
+        'admin',
+        'verified',
+        '',
+        NULL,
+        0
+    );
+/*!40000 ALTER TABLE `users` ENABLE KEYS */
+;
+UNLOCK TABLES;
+
+COMMIT;
+
+SET AUTOCOMMIT = @OLD_AUTOCOMMIT;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */
+;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */
+;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */
+;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */
+;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */
+;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */
+;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */
+;
+/*M!100616 SET NOTE_VERBOSITY=@OLD_NOTE_VERBOSITY */
+;
+
+-- Dump completed on 2026-11-24  9:58:21
