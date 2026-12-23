@@ -9,9 +9,6 @@ import { useWebSocketData } from "../../types/useWebsocketData";
 import { wsURL } from "../../types/sharedCode";
 
 const Report = () => {
-  // const [scoresResponse, setScoresResponse] = useState<responseType>();
-  // const [clientResponse, setClientResponse] = useState<responseType>();
-  // const [positionResponse, setPositionResponse] = useState<responseType>();
   const [searchQuery, setSearchQuery] = useState("");
 
   const navigate = useNavigate();
@@ -19,27 +16,6 @@ const Report = () => {
 
   useEffect(() => {
     setBreadcrumbs([{ label: "Report", path: "/super-admin/super-report" }]);
-
-    // fetch(`/api/get-user-scores`)
-    //   .then((res) => res.json())
-    //   .then((data) => {
-    //     setScoresResponse(data);
-    //   })
-    //   .catch((error) => console.error(`error fetching clients ${error}`));
-
-    // fetch(`/api/get-clients`)
-    //   .then((res) => res.json())
-    //   .then((data) => {
-    //     setClientResponse(data);
-    //   })
-    //   .catch((error) => console.error(`error fetching clients ${error}`));
-
-    // fetch(`/api/get-positions`)
-    //   .then((res) => res.json())
-    //   .then((data) => {
-    //     setPositionResponse(data);
-    //   })
-    //   .catch((error) => console.error(`error fetching clients ${error}`));
   }, [setBreadcrumbs]);
 
   const { data: client } = useWebSocketData<responseType>({
@@ -104,6 +80,27 @@ const Report = () => {
     modul1Status: modul1Score(scores.jumlahBenar),
     modul2Status: scores.resultId === null ? "No Score" : "Finished",
     duration: secondsToTime(scores.timeToFinish),
+    IQ: scores.IQscore,
+    apsek_G: scores.G,
+    apsek_L: scores.L,
+    apsek_I: scores.I,
+    apsek_T: scores.T,
+    apsek_V: scores.V,
+    apsek_S: scores.S,
+    apsek_R: scores.R,
+    apsek_D: scores.D,
+    apsek_C: scores.C,
+    apsek_E: scores.E,
+    apsek_N: scores.N,
+    apsek_A: scores.A,
+    apsek_P: scores.P,
+    apsek_X: scores.X,
+    apsek_B: scores.B,
+    apsek_O: scores.O,
+    apsek_Z: scores.Z,
+    apsek_K: scores.K,
+    apsek_F: scores.F,
+    apsek_W: scores.W,
     keterangan: scores.keterangan,
   }));
 

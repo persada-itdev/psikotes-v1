@@ -9,6 +9,7 @@ import Select from "react-select";
 import { evaluate } from "../../types/evaluation";
 import { useNavigate, useParams } from "react-router-dom";
 import { FaArrowLeft } from "react-icons/fa6";
+import { exportPsikogramToWord } from "./exportWord";
 
 const getUserR = (userId: string) => {
   return useQuery({
@@ -140,58 +141,39 @@ function TestTable() {
 
   const handleOnExport = async () => {
     setButtonIsVisible(false);
-    setInfoSection(true);
-    console.log("exporting ...");
-    const page1 = document.querySelector("#page1") as HTMLElement;
-    const page2 = document.querySelector("#page2") as HTMLElement;
-
-    if (!page1 || !page2) {
-      console.error("Pages not found");
-      setInfoSection(false);
-      setButtonIsVisible(true);
-
-      return;
-    }
+    const user = userR?.data;
+    const client = clientR?.data?.clientName ?? "-";
+    const position = positionCondR?.data?.positionName ?? "-";
 
     try {
-      const pdf = new jsPDF("p", "mm", "a4");
-      const imgWidth = 210;
-      const pageHeight = 297;
-
-      const canvas1 = await html2canvas(page1, {
-        scale: 2,
-        useCORS: true,
-        logging: true,
-        backgroundColor: "#ffffff",
+      await exportPsikogramToWord({
+        fileName: `psikogram-${user.name}.docx`,
+        info: [
+          ["Nama", `: ${user.name} ( ${user.jenisKelamin} )`],
+          [
+            "Tempat/Tgl. Lahir",
+            `: ${user.PoB || "-"}, ${new Date(user.DoB).toLocaleDateString("en-GB", { dateStyle: "long" })}`,
+          ],
+          [
+            "Tanggal Psikotes",
+            `: ${new Date(scoresR?.data?.testDate).toLocaleDateString("en-GB", { dateStyle: "long" })}`,
+          ],
+          ["Pendidikan", `: ${user.education}`],
+          ["Klien", `: ${client}`],
+          ["Posisi", `: ${position}`],
+        ],
+        sectionBTitle:
+          positionCondR.data.positionRole === "Staff"
+            ? "B. KEPRIBADIAN"
+            : "B. ASPEK MANAJERIAL & KEPRIBADIAN",
+        iqScore: String(userScores.IQscore),
+        assessment,
+        conclusion: `Berdasarkan hasil tes yang dilakukan, ${user.name} ${assessment} untuk menempati posisi sebagai ${position} di ${client}.`,
       });
-
-      const imgData1 = canvas1.toDataURL("image/png");
-      const imgHeight1 = (canvas1.height * imgWidth) / canvas1.width;
-
-      pdf.addImage(imgData1, "PNG", 0, 0, imgWidth, imgHeight1);
-
-      pdf.addPage();
-
-      const canvas2 = await html2canvas(page2, {
-        scale: 2,
-        useCORS: true,
-        logging: true,
-        backgroundColor: "#ffffff",
-      });
-
-      const imgData2 = canvas2.toDataURL("image/png");
-      const imgHeight2 = (canvas2.height * imgWidth) / canvas2.width;
-
-      pdf.addImage(imgData2, "PNG", 0, 0, imgWidth, imgHeight2);
-      pdf.save(`psikogram-${userR?.data.name}.pdf`);
-
-      console.log("PDF exported successfully");
     } catch (error) {
-      console.error("Error generating PDF: ", error);
+      console.error("Error generating Word document: ", error);
     } finally {
       setButtonIsVisible(true);
-
-      setInfoSection(false);
     }
   };
 
@@ -248,7 +230,7 @@ function TestTable() {
             </button>
             {buttonIsVisible ? (
               <button onClick={handleOnExport} className="export-button">
-                Export to PDF
+                Export to Word doc
               </button>
             ) : (
               <div className="text-center">
